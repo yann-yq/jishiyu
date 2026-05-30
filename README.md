@@ -1,37 +1,91 @@
-# 练习
+# 及时雨志愿者服务队 · 微信小程序
 
-#### 介绍
+西南大学计算机与信息科学学院 软件学院团委下属志愿者服务队 —— 为全校师生提供免费电脑维修与技术支持服务。
 
+## 功能介绍
 
-#### 软件架构
-软件架构说明
+### 三种角色 · 一体化协作
 
+| 角色 | 功能 |
+|------|------|
+| **学生** | 提交维修工单、查看订单进度、FAQ 常见问题自助排查 |
+| **队员（志愿者）** | 接单大厅抢单、处理维修任务、记录维修结果 |
+| **顾问** | 队员管理、数据统计看板、全局工单管理 |
 
-#### 安装教程
+### 核心页面
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+- **启动页** → 身份验证入口
+- **登录页** → 学生 / 队员 / 顾问三种角色登录
+- **学生端**：提交报修 → 我的工单 → 常见问题
+- **队员端**：接单大厅 → 我的任务
+- **顾问端**：工单管理 → 队员管理 → 数据统计
+- **个人中心**：个人资料、反馈提交
 
-#### 使用说明
+## 技术栈
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+- **框架**：原生微信小程序（非 Taro / uni-app）
+- **渲染引擎**：Skyline
+- **后端**：腾讯云 CloudBase（环境 ID：`cloud1-d9gb7hbeu91359bd9`）
+- **云函数**：Node.js
+- **数据库**：CloudBase 云数据库
+- **测试**：Jest
 
-#### 参与贡献
+## 本地开发
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+### 环境要求
 
+- 微信开发者工具（最新稳定版）
+- Node.js >= 16
+- 已开通 CloudBase 云开发
 
-#### 特技
+### 启动步骤
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+```bash
+# 1. 安装依赖
+npm install
+
+# 2. 用微信开发者工具打开项目根目录
+
+# 3. 在开发者工具中开通云开发，确保环境 ID 匹配
+```
+
+### 运行测试
+
+```bash
+npm test
+```
+
+## 项目结构
+
+```
+├── pages/              # 页面
+│   ├── splash/         # 启动页
+│   ├── login/          # 登录页
+│   ├── student-home/   # 学生首页
+│   ├── member-home/    # 队员首页
+│   ├── advisor-home/   # 顾问首页
+│   ├── profile/        # 个人中心
+│   ├── feedback/       # 反馈页
+│   ├── student/        # 学生分包（报修/工单/FAQ）
+│   ├── member/         # 队员分包（大厅/任务）
+│   ├── advisor/        # 顾问分包（管理/队员/统计）
+│   └── shared/          # 共享分包（订单详情/评价）
+├── components/         # 公共组件
+├── cloudfunctions/     # 云函数
+├── behaviors/          # 共享行为
+├── images/             # 图片资源
+├── __tests__/          # 测试文件
+└── database-schemas/   # 数据库表结构文档
+```
+
+## 贡献指南
+
+1. Fork 本仓库
+2. 新建特性分支：`git checkout -b feat/xxx`
+3. 提交代码：`git commit -m "feat: 新增xxx功能"`
+4. 推送到远程：`git push origin feat/xxx`
+5. 提交 Pull Request
+
+## 许可
+
+本项目遵循仓库中 LICENSE 文件的许可条款。

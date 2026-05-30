@@ -1,36 +1,91 @@
-# 练习小y
+# Jishiyu Volunteer Service Team · WeChat Mini Program
 
-#### Description
-加油，奋斗的你最帅。
+A volunteer tech-support service under the School of Computer and Information Science & Software Engineering, Southwest University — providing free computer repair and IT assistance to all students and faculty.
 
-#### Software Architecture
-Software architecture description
+## Features
 
-#### Installation
+### Three Roles, One Platform
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+| Role | Capabilities |
+|------|-------------|
+| **Student** | Submit repair requests, track order status, browse FAQ |
+| **Volunteer** | Claim tasks from the order pool, handle repairs, log results |
+| **Advisor** | Manage team members, view analytics dashboard, oversee all orders |
 
-#### Instructions
+### Key Screens
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+- **Splash** → Identity verification entry point
+- **Login** → Three-role login (Student / Volunteer / Advisor)
+- **Student portal**: Submit request → My Orders → FAQ
+- **Volunteer portal**: Task pool → My Tasks
+- **Advisor portal**: Order management → Member management → Statistics
+- **Profile**: Personal info, feedback submission
 
-#### Contribution
+## Tech Stack
 
-1.  Fork the repository
-2.  Create Feat_xxx branch
-3.  Commit your code
-4.  Create Pull Request
+- **Framework**: Native WeChat Mini Program (not Taro / uni-app)
+- **Render Engine**: Skyline
+- **Backend**: Tencent CloudBase (Env ID: `cloud1-d9gb7hbeu91359bd9`)
+- **Cloud Functions**: Node.js
+- **Database**: CloudBase NoSQL
+- **Testing**: Jest
 
+## Local Development
 
-#### Gitee Feature
+### Prerequisites
 
-1.  You can use Readme\_XXX.md to support different languages, such as Readme\_en.md, Readme\_zh.md
-2.  Gitee blog [blog.gitee.com](https://blog.gitee.com)
-3.  Explore open source project [https://gitee.com/explore](https://gitee.com/explore)
-4.  The most valuable open source project [GVP](https://gitee.com/gvp)
-5.  The manual of Gitee [https://gitee.com/help](https://gitee.com/help)
-6.  The most popular members  [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+- WeChat DevTools (latest stable)
+- Node.js >= 16
+- CloudBase cloud development enabled
+
+### Getting Started
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Open the project root in WeChat DevTools
+
+# 3. Enable CloudBase in DevTools and verify the environment ID
+```
+
+### Running Tests
+
+```bash
+npm test
+```
+
+## Project Structure
+
+```
+├── pages/              # All pages
+│   ├── splash/         # Splash screen
+│   ├── login/          # Login screen
+│   ├── student-home/   # Student dashboard
+│   ├── member-home/    # Volunteer dashboard
+│   ├── advisor-home/   # Advisor dashboard
+│   ├── profile/        # User profile
+│   ├── feedback/       # Feedback form
+│   ├── student/        # Student subpackage (submit/orders/FAQ)
+│   ├── member/         # Volunteer subpackage (pool/tasks)
+│   ├── advisor/        # Advisor subpackage (manage/members/stats)
+│   └── shared/          # Shared subpackage (order detail/review)
+├── components/         # Reusable UI components
+├── cloudfunctions/     # Cloud Functions
+├── behaviors/          # Shared behaviors
+├── images/             # Image assets
+├── __tests__/          # Test files
+└── database-schemas/   # Database schema docs
+```
+
+## Contributing
+
+1. Fork this repository
+2. Create a feature branch: `git checkout -b feat/xxx`
+3. Commit your changes: `git commit -m "feat: add xxx"`
+4. Push to remote: `git push origin feat/xxx`
+5. Open a Pull Request
+
+## License
+
+Licensed under the terms in the LICENSE file of this repository.
