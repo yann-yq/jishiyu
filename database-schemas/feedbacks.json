@@ -1,0 +1,15 @@
+{
+  "name": "feedbacks",
+  "displayName": "反馈",
+  "description": "意见反馈表",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "content": { "type": "string", "title": "反馈内容" },
+      "contact": { "type": "string", "title": "联系方式" },
+      "images": { "type": "array", "title": "图片" },
+      "createdBy": { "type": "string", "title": "创建者" },
+      "createdAt": { "type": "string", "title": "创建时间" }
+    }
+  }
+}

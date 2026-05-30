@@ -1,0 +1,185 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))">
+  <view class="detail-page" wx:if="{{order}}">
+
+    <!-- 状态进度条 -->
+    <view class="status-flow">
+      <view
+        class="flow-node {{flowIndex <= currentFlowIndex ? 'done' : ''}} {{flowIndex === currentFlowIndex ? 'current' : ''}}"
+        wx:for="{{statusFlow}}"
+        wx:key="key"
+        wx:for-index="flowIndex"
+      >
+        <view class="flow-dot">
+          <text>{{item.icon}}</text>
+        </view>
+        <view class="flow-line" wx:if="{{flowIndex < statusFlow.length - 1}}"></view>
+        <view class="flow-label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 工单信息 -->
+    <view class="info-card">
+      <view class="info-header">
+        <status-badge status="{{order.status}}" statusMap="{{statusMap}}" />
+        <text class="info-id">工单号：{{order.id}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">📋 问题类型</text>
+        <text class="info-value">{{(typeLabels[order.problemType] || {}).label || order.problemType}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">📝 故障描述</text>
+        <text class="info-value">{{order.description}}</text>
+      </view>
+
+      <!-- 上传图片 -->
+      <view class="info-images" wx:if="{{order.images && order.images.length > 0}}">
+        <text class="info-label">📸 上传截图</text>
+        <view class="image-grid">
+          <image
+            wx:for="{{order.images}}"
+            wx:key="*this"
+            src="{{item}}"
+            mode="aspectFill"
+            class="info-image"
+            data-idx="{{index}}"
+            bind:tap="previewImage"
+          />
+        </view>
+      </view>
+
+      <view class="info-row" wx:if="{{order.computerModel}}">
+        <text class="info-label">💻 电脑型号</text>
+        <text class="info-value">{{order.computerModel}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">👤 报修学生</text>
+        <text class="info-value">{{order.studentName}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">📞 联系方式</text>
+        <text class="info-value highlight" bind:tap="copyPhone" data-phone="{{order.studentPhone}}">{{order.studentPhone}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{order.memberName}}">
+        <text class="info-label">🔧 维修队员</text>
+        <text class="info-value">{{order.memberName}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{order.memberPhone}}">
+        <text class="info-label">📞 队员联系方式</text>
+        <text class="info-value highlight" bind:tap="callPhone" data-phone="{{order.memberPhone}}">{{order.memberPhone}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{order.expectTime}}">
+        <text class="info-label">⏰ 期望时间</text>
+        <text class="info-value">{{order.expectTime}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{order.processNote}}">
+        <text class="info-label">🔧 处理说明</text>
+        <text class="info-value">{{order.processNote}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{order.rating}}">
+        <text class="info-label">⭐ 评分</text>
+        <text class="info-value">{{order.rating}} 星</text>
+      </view>
+
+      <view class="info-row" wx:if="{{order.review}}">
+        <text class="info-label">💬 评价</text>
+        <text class="info-value">{{order.review}}</text>
+      </view>
+    </view>
+
+    <!-- 处理时间线 -->
+    <view class="timeline-card">
+      <view class="timeline-title">📜 处理日志</view>
+      <view class="timeline-list">
+        <view class="timeline-item" wx:for="{{order.timeline}}" wx:key="index">
+          <view class="tl-dot"></view>
+          <view class="tl-content">
+            <view class="tl-header">
+              <text class="tl-operator">{{item.operator}}</text>
+              <text class="tl-time">{{item.time}}</text>
+            </view>
+            <view class="tl-note" wx:if="{{item.note}}">{{item.note}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view style="height: 140rpx;"></view>
+  </view>
+</scroll-view>
+
+<!-- 底部操作栏 -->
+<view class="fixed-bottom-bar" wx:if="{{order}}">
+  <view class="action-bar">
+
+    <!-- 学生操作 -->
+    <block wx:if="{{role === 'student'}}">
+      <view
+        class="action-btn cancel"
+        wx:if="{{order.status === 'pending_review' || order.status === 'pending_accept'}}"
+        bind:tap="cancelOrder"
+      >撤回工单</view>
+      <view
+        class="action-btn review"
+        wx:if="{{order.status === 'completed'}}"
+        bind:tap="goReview"
+      >去评价</view>
+    </block>
+
+    <!-- 队员操作 -->
+    <block wx:if="{{role === 'member'}}">
+      <view
+        class="action-btn accept"
+        wx:if="{{order.status === 'pending_accept'}}"
+        bind:tap="acceptOrder"
+      >接单</view>
+      <view
+        class="action-btn complete"
+        wx:if="{{order.status === 'processing'}}"
+        bind:tap="openProcessModal"
+      >标记完成</view>
+    </block>
+
+    <!-- 顾问操作 -->
+    <block wx:if="{{role === 'advisor'}}">
+      <view
+        class="action-btn approve"
+        wx:if="{{order.status === 'pending_review'}}"
+        bind:tap="approveOrder"
+      >审核通过</view>
+      <view
+        class="action-btn reject"
+        wx:if="{{order.status === 'pending_review'}}"
+        bind:tap="rejectOrder"
+      >驳回</view>
+    </block>
+
+  </view>
+</view>
+
+<!-- 处理说明弹窗 -->
+<view class="modal-overlay" wx:if="{{showProcessModal}}" bind:tap="closeModal">
+  <view class="modal-center" catch:tap="">
+    <view class="modal-title">填写处理说明</view>
+    <textarea
+      class="modal-textarea"
+      placeholder="请描述处理过程和结果..."
+      value="{{processNote}}"
+      bindinput="onProcessNoteInput"
+    />
+    <view class="modal-btns">
+      <view class="modal-btn cancel" bind:tap="closeModal">取消</view>
+      <view class="modal-btn confirm" bind:tap="submitComplete">确认完成</view>
+    </view>
+  </view>
+</view>

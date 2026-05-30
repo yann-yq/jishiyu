@@ -1,0 +1,67 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh">
+  <view class="stats-page">
+
+    <page-header title="数据统计" subtitle="服务数据图表分析" role="advisor" />
+
+    <!-- 核心指标 -->
+    <view class="stats-grid">
+      <stats-card label="总工单" value="{{stats.total}}" icon="📊" color="#5B9BD5" />
+      <stats-card label="待审核" value="{{stats.pendingReview}}" icon="📋" color="#F39C12" />
+      <stats-card label="处理中" value="{{stats.processing}}" icon="🔧" color="#E67E22" />
+      <stats-card label="已完成" value="{{stats.completed}}" icon="✅" color="#27AE60" />
+    </view>
+
+    <!-- 工单类型分布 -->
+    <view class="chart-section">
+      <view class="chart-title">📊 工单类型分布</view>
+      <view class="bar-chart">
+        <view class="bar-item" wx:for="{{typeStats}}" wx:key="key">
+          <view class="bar-label">
+            <text>{{item.icon}} {{item.label}}</text>
+            <text>{{item.count}}单</text>
+          </view>
+          <view class="bar-track">
+            <view
+              class="bar-fill"
+              style="width: {{item.count / maxTypeCount * 100}}%; background: linear-gradient(90deg, #5B9BD5, #8DBDE8)"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 工单状态分布 -->
+    <view class="chart-section">
+      <view class="chart-title">📈 工单状态分布</view>
+      <view class="status-bars">
+        <view class="status-bar-item" wx:for="{{statusStats}}" wx:key="key">
+          <view class="sb-label">
+            <text>{{item.label}}</text>
+            <text>{{item.count}}单 ({{item.percent}}%)</text>
+          </view>
+          <view class="sb-track">
+            <view class="sb-fill" style="width: {{item.percent}}%"/>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 队员接单排行 -->
+    <view class="chart-section">
+      <view class="chart-title">🏆 队员接单排行</view>
+      <view class="rank-list">
+        <view class="rank-item" wx:for="{{memberStats}}" wx:key="id">
+          <view class="rank-num {{index === 0 ? 'first' : index === 1 ? 'second' : index === 2 ? 'third' : ''}}">
+            {{index + 1}}
+          </view>
+          <view class="rank-name">{{item.name}}</view>
+          <view class="rank-stats">
+            <text class="rank-count">{{item.completedOrders}} 完成</text>
+            <text class="rank-rating">⭐ {{item.rating}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>

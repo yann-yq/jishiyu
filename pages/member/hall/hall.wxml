@@ -1,0 +1,49 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh">
+  <view class="hall-page">
+
+    <page-header title="工单大厅" subtitle="选择工单，开始服务" role="member" />
+
+    <!-- 筛选栏 -->
+    <view class="filter-bar">
+      <scroll-view type="list" scroll-x class="filter-scroll">
+        <view
+          class="filter-item {{selectedType === 'all' ? 'active' : ''}}"
+          data-type="all"
+          bind:tap="filterType"
+        >全部</view>
+        <view
+          class="filter-item {{selectedType === item.key ? 'active' : ''}}"
+          wx:for="{{problemTypes}}"
+          wx:key="key"
+          data-type="{{item.key}}"
+          bind:tap="filterType"
+        >{{item.icon}} {{item.label}}</view>
+      </scroll-view>
+    </view>
+
+    <!-- 工单列表 -->
+    <view class="order-list {{orders.length === 0 ? 'is-empty' : ''}}">
+      <block wx:if="{{orders.length > 0}}">
+        <order-card
+          wx:for="{{orders}}"
+          wx:key="id"
+          order="{{item}}"
+          role="member"
+          showActions="{{true}}"
+          statusMap="{{statusMap}}"
+          typeLabels="{{typeLabels}}"
+          bind:tap="goDetail"
+          bind:accept="acceptOrder"
+        />
+      </block>
+
+      <empty-state
+        wx:else
+        icon="🎉"
+        title="暂无可接工单"
+        desc="当前没有待处理的工单，休息一下吧~"
+      />
+    </view>
+
+  </view>
+</scroll-view>

@@ -1,0 +1,9 @@
+<view class="stats-card" style="border-top: 4rpx solid {{color}}">
+  <view class="stats-icon" wx:if="{{icon}}">{{icon}}</view>
+  <view class="stats-value" style="color: {{color}}">{{value}}</view>
+  <view class="stats-label">
+    <view class="stats-dot" style="background: {{color}}"></view>
+    <text>{{label}}</text>
+  </view>
+</view>
+

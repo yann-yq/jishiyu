@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "page-header": "/components/page-header/page-header"
+  },
+  "navigationBarTitleText": "提交报修",
+  "navigationStyle": "custom"
+}

@@ -1,0 +1,123 @@
+.order-card {
+  display: flex;
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+  transition: transform 0.15s;
+}
+
+.order-card:active {
+  transform: scale(0.98);
+}
+
+.status-bar {
+  width: 8rpx;
+  flex-shrink: 0;
+}
+
+.card-body {
+  flex: 1;
+  padding: 24rpx;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.problem-type-tag {
+  font-size: 24rpx;
+  color: var(--primary);
+  background: var(--bg-card);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-badge {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+.card-title {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: 14rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.create-time {
+  font-size: 22rpx;
+  color: var(--text-hint);
+}
+
+.card-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  padding: 10rpx 24rpx;
+  font-size: 24rpx;
+  border-radius: 24rpx;
+  font-weight: 500;
+}
+
+.accept-btn {
+  background: var(--gradient-primary);
+  color: var(--text-white);
+}
+
+.cancel-btn {
+  background: var(--text-white);
+  color: var(--red);
+  border: 2rpx solid var(--red);
+}
+
+.review-btn {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: var(--text-white);
+}
+
+.process-btn {
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  color: var(--text-white);
+}
+
+.member-info {
+  margin-top: 14rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--border-divider);
+  font-size: 24rpx;
+  color: var(--primary);
+}

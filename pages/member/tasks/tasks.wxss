@@ -1,0 +1,99 @@
+.tasks-page { padding-bottom: 20rpx; }
+
+.tabs-sticky {
+  background: var(--bg-white);
+  padding: 16rpx 24rpx;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tabs-bar {
+  display: flex;
+}
+
+.tab-item {
+  display: inline-flex;
+  padding: 10rpx 28rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  background: var(--bg-tag);
+  border-radius: 32rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.tab-item.active {
+  background: var(--blue-accent);
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.order-list {
+  padding: 16rpx 24rpx;
+}
+
+.order-list.is-empty {
+  min-height: calc(100vh - env(safe-area-inset-bottom) - 100rpx);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========== 处理说明弹窗 ========== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.modal-center {
+  width: 620rpx;
+  background: var(--bg-white);
+  border-radius: 20rpx;
+  padding: 36rpx;
+}
+
+.modal-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.modal-textarea {
+  width: 100%;
+  height: 160rpx;
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-light);
+  border-radius: 12rpx;
+  padding: 18rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
+  margin: 20rpx 0;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 16rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  border-radius: 24rpx;
+  font-weight: 500;
+}
+
+.modal-btn.cancel { background: var(--bg-tag); color: var(--text-secondary); }
+.modal-btn.confirm {
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  color: var(--text-white);
+}

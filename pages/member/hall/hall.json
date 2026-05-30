@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "order-card": "/components/order-card/order-card",
+    "empty-state": "/components/empty-state/empty-state",
+    "page-header": "/components/page-header/page-header"
+  },
+  "navigationBarTitleText": "工单大厅",
+  "navigationStyle": "custom"
+}

@@ -1,0 +1,78 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom) - 100rpx)">
+  <view class="advisor-home">
+
+    <view class="hero-section">
+      <view class="hero-bg"></view>
+      <page-header transparent role="advisor" />
+      <view class="hero-content">
+        <view class="flex-between">
+          <view>
+            <view class="greeting">{{user.name}}，你好</view>
+            <view class="role-tip">及时雨服务队 顾问</view>
+          </view>
+          <view class="switch-btn" bind:tap="switchRole">切换身份</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="mode-switch">
+      <view class="mode-tab {{mode === 'manage' ? 'active' : ''}}" data-mode="manage" bind:tap="switchMode">管理模式</view>
+      <view class="mode-tab {{mode === 'member' ? 'active' : ''}}" data-mode="member" bind:tap="switchMode">队员模式</view>
+    </view>
+
+    <block wx:if="{{mode === 'manage'}}">
+      <view class="stats-grid">
+        <stats-card label="待审核" value="{{stats.pendingReview}}" icon="review" color="#F39C12" />
+        <stats-card label="处理中" value="{{stats.processing}}" icon="process" color="#E67E22" />
+        <stats-card label="已完成" value="{{stats.completed}}" icon="done" color="#27AE60" />
+        <stats-card label="总工单" value="{{stats.total}}" icon="total" color="#4A90B8" />
+      </view>
+      <view class="manage-actions">
+        <view class="manage-card review-card" bind:tap="goManage">
+          <view class="mc-icon-dot review-dot"></view>
+          <view class="mc-info"><text class="mc-title">工单管理</text><text class="mc-desc">审核、驳回、分配工单</text></view>
+          <view class="mc-badge" wx:if="{{stats.pendingReview > 0}}">{{stats.pendingReview}}条待审</view>
+        </view>
+        <view class="manage-card member-card" bind:tap="goMembers">
+          <view class="mc-icon-dot members-dot"></view>
+          <view class="mc-info"><text class="mc-title">队员管理</text><text class="mc-desc">查看队员列表和统计</text></view>
+        </view>
+        <view class="manage-card stats-card" bind:tap="goStats">
+          <view class="mc-icon-dot stats-dot"></view>
+          <view class="mc-info"><text class="mc-title">数据统计</text><text class="mc-desc">服务数据图表分析</text></view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:if="{{mode === 'member'}}">
+      <view class="stats-row">
+        <stats-card label="总接单" value="{{memberStats.total}}" icon="total" color="#4A90B8" />
+        <stats-card label="处理中" value="{{memberStats.processing}}" icon="process" color="#E67E22" />
+        <stats-card label="已完成" value="{{memberStats.completed}}" icon="done" color="#27AE60" />
+      </view>
+      <view class="manage-actions">
+        <view class="manage-card hall-card" bind:tap="goHall">
+          <view class="mc-icon-dot hall-dot"></view>
+          <view class="mc-info"><text class="mc-title">工单大厅</text><text class="mc-desc">接单处理电脑问题</text></view>
+        </view>
+        <view class="manage-card task-card" bind:tap="goTasks">
+          <view class="mc-icon-dot task-dot"></view>
+          <view class="mc-info"><text class="mc-title">我的接单</text><text class="mc-desc">管理已接工单</text></view>
+        </view>
+      </view>
+    </block>
+
+  </view>
+</scroll-view>
+
+<!-- 底部导航 -->
+<view class="bottom-nav">
+  <view class="bn-item active">
+    <text class="bn-icon">🏠</text>
+    <text class="bn-text">首页</text>
+  </view>
+  <view class="bn-item" bind:tap="goProfile">
+    <text class="bn-icon">👤</text>
+    <text class="bn-text">我的</text>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude)",
+      "Bash(find d:\\\\Users\\\\yann\\\\WeChatProjects\\\\miniprogram-3 -type f)",
+      "Bash(find d:\\\\Users\\\\yann\\\\WeChatProjects\\\\miniprogram-3 -type d)",
+      "Bash(git *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(mkdir *)",
+      "Bash(rm *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(node *)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

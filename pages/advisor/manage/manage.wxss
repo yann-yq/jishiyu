@@ -1,0 +1,220 @@
+.manage-page { padding-bottom: 20rpx; }
+
+/* 搜索栏 */
+.search-bar {
+  padding: 16rpx 24rpx;
+  background: var(--bg-white);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--bg-tag);
+  border-radius: 36rpx;
+  padding: 0 20rpx;
+  height: 72rpx;
+}
+
+.search-icon { font-size: 28rpx; margin-right: 12rpx; }
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+.search-clear {
+  font-size: 24rpx;
+  color: var(--blue-accent);
+  margin-left: 12rpx;
+}
+
+/* 搜索历史 */
+.history-section {
+  padding: 0 24rpx 16rpx;
+  background: var(--bg-white);
+}
+
+.history-header {
+  margin-bottom: 12rpx;
+}
+
+.history-title {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.history-clear {
+  font-size: 22rpx;
+  color: var(--red);
+}
+
+.history-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.history-tag {
+  padding: 8rpx 20rpx;
+  font-size: 22rpx;
+  color: var(--blue-accent);
+  background: #E3F2FD;
+  border-radius: 20rpx;
+}
+
+/* 标签 */
+.tabs-sticky {
+  background: var(--bg-white);
+  padding: 16rpx 24rpx;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+
+.tabs-row { display: flex; }
+
+.tab-item {
+  display: inline-flex;
+  padding: 10rpx 28rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  background: var(--bg-tag);
+  border-radius: 32rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.tab-item.active {
+  background: var(--blue-accent);
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+/* 工单项 */
+.order-list { padding: 16rpx 24rpx; }
+
+.order-list.is-empty {
+  min-height: calc(100vh - env(safe-area-inset-bottom) - 200rpx);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.manage-order-item {
+  background: var(--bg-white);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(91, 155, 213, 0.06);
+}
+
+.moi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.moi-time {
+  font-size: 22rpx;
+  color: var(--gray-light);
+}
+
+.moi-desc {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.moi-meta {
+  display: flex;
+  gap: 24rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.moi-actions {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border-divider);
+}
+
+.moi-btn {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  font-size: 24rpx;
+  border-radius: 24rpx;
+  font-weight: 500;
+}
+
+.approve-btn { background: #E8F5E9; color: var(--green); }
+.assign-btn { background: #E3F2FD; color: var(--blue-tag); }
+.reject-btn { background: #FFEBEE; color: var(--red); }
+
+/* 分配弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 200;
+}
+
+.modal-content {
+  width: 100%;
+  background: var(--bg-white);
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 32rpx 24rpx;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.member-list { max-height: 400rpx; overflow-y: auto; }
+
+.member-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border-divider);
+}
+
+.mo-name {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.mo-stats {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.modal-close {
+  text-align: center;
+  margin-top: 24rpx;
+  padding: 18rpx;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  background: var(--bg-tag);
+  border-radius: 24rpx;
+}

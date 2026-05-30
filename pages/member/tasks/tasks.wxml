@@ -1,0 +1,63 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh">
+  <view class="tasks-page">
+
+    <page-header title="我的接单" subtitle="管理已接工单" role="member" />
+
+    <!-- 标签筛选 -->
+    <view class="tabs-sticky">
+      <scroll-view type="list" scroll-x>
+        <view class="tabs-bar">
+          <view
+            class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+            wx:for="{{tabs}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bind:tap="switchTab"
+          >{{item.label}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 工单列表 -->
+    <view class="order-list {{orders.length === 0 ? 'is-empty' : ''}}">
+      <block wx:if="{{orders.length > 0}}">
+        <order-card
+          wx:for="{{orders}}"
+          wx:key="id"
+          order="{{item}}"
+          role="member"
+          showActions="{{true}}"
+          statusMap="{{statusMap}}"
+          typeLabels="{{typeLabels}}"
+          bind:tap="goDetail"
+          bind:process="openProcessModal"
+        />
+      </block>
+
+      <empty-state
+        wx:else
+        icon="📭"
+        title="暂无工单"
+        desc="还没有此状态的工单"
+      />
+    </view>
+
+  </view>
+</scroll-view>
+
+<!-- 处理说明弹窗 -->
+<view class="modal-overlay" wx:if="{{showProcessModal}}" bind:tap="closeModal">
+  <view class="modal-center" catch:tap="">
+    <view class="modal-title">填写处理说明</view>
+    <textarea
+      class="modal-textarea"
+      placeholder="请描述处理过程和结果..."
+      value="{{processNote}}"
+      bindinput="onProcessNoteInput"
+    />
+    <view class="modal-btns">
+      <view class="modal-btn cancel" bind:tap="closeModal">取消</view>
+      <view class="modal-btn confirm" bind:tap="submitComplete">确认完成</view>
+    </view>
+  </view>
+</view>

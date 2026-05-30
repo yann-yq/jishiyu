@@ -1,0 +1,95 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom) - 100rpx)">
+  <view class="profile-page">
+
+    <!-- 头部区域 -->
+    <view class="hero-section">
+      <view class="hero-bg"></view>
+      <view class="status-bar-spacer" style="height: {{statusBarHeight + 8}}px"></view>
+      <view class="profile-header">
+        <image class="profile-avatar" src="{{user.avatarUrl || '/images/logo.png'}}" mode="aspectFill"></image>
+        <view class="profile-name">{{user.nickName || user.name || '用户'}}</view>
+        <view class="profile-role">{{roleLabel}}</view>
+      </view>
+    </view>
+
+    <!-- 用户信息卡片 -->
+    <view class="info-section">
+      <view class="info-card">
+        <view class="info-item">
+          <text class="info-label">姓名</text>
+          <text class="info-value">{{user.name || '未设置'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">手机号</text>
+          <text class="info-value">{{user.phone || '未设置'}}</text>
+        </view>
+        <view class="info-item" wx:if="{{user.department}}">
+          <text class="info-label">院系</text>
+          <text class="info-value">{{user.department}}</text>
+        </view>
+        <view class="info-item" wx:if="{{user.grade}}">
+          <text class="info-label">年级</text>
+          <text class="info-value">{{user.grade}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="action-section">
+      <view class="action-item" bind:tap="goTickets" wx:if="{{roleLabel !== '顾问'}}">
+        <text class="action-icon">📋</text>
+        <text class="action-text">我的工单</text>
+        <view class="arrow-right"></view>
+      </view>
+      <view class="action-item" bind:tap="goFeedback">
+        <text class="action-icon">💬</text>
+        <text class="action-text">意见反馈</text>
+        <view class="arrow-right"></view>
+      </view>
+      <view class="action-item" bind:tap="showAbout">
+        <text class="action-icon">ℹ️</text>
+        <text class="action-text">关于我们</text>
+        <view class="arrow-right"></view>
+      </view>
+    </view>
+
+    <!-- 切换身份 -->
+    <view class="switch-section">
+      <view class="switch-card" bind:tap="switchRole">
+        <text class="switch-icon">🔄</text>
+        <text class="switch-text">切换身份</text>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>
+
+<!-- 关于我们弹窗 -->
+<view class="about-overlay {{showAboutModal ? 'show' : ''}}" bind:tap="hideAbout">
+  <view class="about-modal" catch:tap="noop">
+    <view class="about-title">关于我们</view>
+    <scroll-view class="about-body" scroll-y>
+      <view class="about-content">
+        <view class="about-p">欢迎来到及时雨志愿者服务队小程序！</view>
+        <view class="about-p">及时雨志愿者服务队，隶属于西南大学计算机与信息科学学院  软件学院团委。</view>
+        <view class="about-p">以 "及时雨" 为名，应同学所需，解燃眉之急；一届届薪火相传，用专业与热忱免费为大家解决电脑难题。</view>
+        <view class="about-p">设备冰冷，及时雨的温暖始终滚烫。</view>
+        <view class="about-p">电脑遇困，请点我要报修；服务建议，欢迎维修反馈。</view>
+        <view class="about-p">愿以代代坚守，让及时雨的温度，一直守护在你身边。</view>
+      </view>
+    </scroll-view>
+    <view class="about-close" bind:tap="hideAbout">我知道了</view>
+  </view>
+</view>
+
+<!-- 底部导航 -->
+<view class="bottom-nav">
+  <view class="bn-item" bind:tap="goHome">
+    <text class="bn-icon">🏠</text>
+    <text class="bn-text">首页</text>
+  </view>
+  <view class="bn-item active">
+    <text class="bn-icon">👤</text>
+    <text class="bn-text">我的</text>
+  </view>
+</view>

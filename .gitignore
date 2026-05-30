@@ -1,0 +1,15 @@
+# 微信小程序
+node_modules/
+miniprogram_npm/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# 云函数本地调试产物
+cloudfunctions/**/node_modules/

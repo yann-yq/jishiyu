@@ -1,0 +1,46 @@
+.orders-page {
+  padding-top: 4rpx;
+}
+
+.tabs-scroll {
+  white-space: nowrap;
+  padding: 16rpx 24rpx;
+  background: var(--bg-white);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tabs-bar {
+  display: flex;
+}
+
+.tab-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  background: var(--bg-tag);
+  border-radius: 40rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.tab-item.active {
+  background: var(--blue-accent);
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.order-list {
+  padding: 20rpx 24rpx;
+}
+
+.order-list.is-empty {
+  min-height: calc(100vh - env(safe-area-inset-bottom) - 100rpx);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}

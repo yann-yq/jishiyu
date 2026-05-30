@@ -1,0 +1,53 @@
+/* page-header 页眉组件 - 蓝绿渐变，与主色调配合 */
+/* 用于 navigationStyle=custom 的页面，自动适配状态栏 */
+/* 厚度 ≈200rpx，介于登录页 hero(440rpx) 与旧版(140rpx) 之间 */
+
+.ph-wrap {
+  position: relative;
+  margin: 0 0 12rpx 0;
+  box-sizing: border-box;
+}
+
+.ph-wrap.ph-transparent {
+  margin: 0;
+}
+
+.ph-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 底部占约 60rpx 纯色延伸区，避免圆角截断标题 */
+  background: var(--gradient-hero);
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.ph-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: 36rpx 200rpx 32rpx 32rpx;
+  /* 右侧 200rpx 留空避开系统胶囊按钮 */
+}
+
+.ph-title-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.ph-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1.2;
+  letter-spacing: 1rpx;
+}
+
+.ph-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.68);
+  font-weight: 400;
+}

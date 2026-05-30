@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "stats-card": "/components/stats-card/stats-card",
+    "page-header": "/components/page-header/page-header"
+  },
+  "navigationBarTitleText": "数据统计",
+  "navigationStyle": "custom"
+}

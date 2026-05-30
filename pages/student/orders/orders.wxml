@@ -1,0 +1,47 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh">
+  <view class="orders-page">
+
+    <page-header title="我的工单" role="student" />
+
+    <!-- 标签筛选 -->
+    <scroll-view type="list" scroll-x class="tabs-scroll">
+      <view class="tabs-bar">
+        <view
+          class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+          wx:for="{{tabs}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bind:tap="switchTab"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 工单列表 -->
+    <view class="order-list {{orders.length === 0 ? 'is-empty' : ''}}">
+      <block wx:if="{{orders.length > 0}}">
+        <order-card
+          wx:for="{{orders}}"
+          wx:key="id"
+          order="{{item}}"
+          role="student"
+          showActions="{{true}}"
+          statusMap="{{statusMap}}"
+          typeLabels="{{typeLabels}}"
+          bind:tap="goDetail"
+          bind:cancel="cancelOrder"
+          bind:review="goReview"
+        />
+      </block>
+
+      <empty-state
+        wx:else
+        icon="📭"
+        title="暂无工单"
+        desc="还没有此状态的工单哦~"
+      />
+    </view>
+
+  </view>
+</scroll-view>

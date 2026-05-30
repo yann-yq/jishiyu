@@ -1,0 +1,112 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh">
+  <view class="manage-page">
+
+    <page-header title="工单管理" subtitle="审核、分配、管理工单" role="advisor" />
+
+    <!-- 搜索栏 -->
+    <view class="search-bar">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input
+          class="search-input"
+          placeholder="搜索学生姓名/问题类型..."
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+          bindconfirm="onSearch"
+          confirm-type="search"
+        />
+        <text class="search-clear" wx:if="{{searchKeyword}}" bind:tap="onSearch">搜索</text>
+      </view>
+    </view>
+
+    <!-- 搜索历史 -->
+    <view class="history-section" wx:if="{{showHistory && searchHistory.length > 0}}">
+      <view class="history-header flex-between">
+        <text class="history-title">搜索历史</text>
+        <text class="history-clear" bind:tap="clearHistory">清除</text>
+      </view>
+      <view class="history-tags">
+        <text
+          class="history-tag"
+          wx:for="{{searchHistory}}"
+          wx:key="*this"
+          data-keyword="{{item}}"
+          bind:tap="selectHistory"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 标签筛选 -->
+    <view class="tabs-sticky">
+      <scroll-view type="list" scroll-x>
+        <view class="tabs-row">
+          <view
+            class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+            wx:for="{{tabs}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bind:tap="switchTab"
+          >{{item.label}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 工单列表 -->
+    <view class="order-list {{orders.length === 0 ? 'is-empty' : ''}}">
+      <block wx:if="{{orders.length > 0}}">
+        <view
+          class="manage-order-item"
+          wx:for="{{orders}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bind:tap="goDetail"
+        >
+          <view class="moi-header">
+            <status-badge status="{{item.status}}" statusMap="{{statusMap}}" />
+            <text class="moi-time">{{item.createTime}}</text>
+          </view>
+          <view class="moi-desc">{{item.description}}</view>
+          <view class="moi-meta">
+            <text>👤 {{item.studentName}}</text>
+            <text wx:if="{{item.memberName}}">🔧 {{item.memberName}}</text>
+          </view>
+
+          <!-- 顾问操作栏 -->
+          <view class="moi-actions" wx:if="{{item.status === 'pending_review'}}">
+            <view class="moi-btn approve-btn" data-id="{{item.id}}" catch:tap="approveOrder">通过</view>
+            <view class="moi-btn assign-btn" data-id="{{item.id}}" catch:tap="assignOrder">分配</view>
+            <view class="moi-btn reject-btn" data-id="{{item.id}}" catch:tap="rejectOrder">驳回</view>
+          </view>
+        </view>
+      </block>
+
+      <empty-state
+        wx:else
+        icon="📭"
+        title="暂无工单"
+        desc="此状态下暂无工单"
+      />
+    </view>
+
+  </view>
+</scroll-view>
+
+<!-- 分配队员弹窗 -->
+<view class="modal-overlay" wx:if="{{showAssignModal}}" bind:tap="closeModal">
+  <view class="modal-content" catch:tap="">
+    <view class="modal-title">选择队员</view>
+    <view class="member-list">
+      <view
+        class="member-option"
+        wx:for="{{members}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bind:tap="assignToMember"
+      >
+        <text class="mo-name">{{item.name}}</text>
+        <text class="mo-stats">已处理 {{item.completedOrders}} 单</text>
+      </view>
+    </view>
+    <view class="modal-close" bind:tap="closeModal">取消</view>
+  </view>
+</view>

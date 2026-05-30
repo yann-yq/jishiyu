@@ -1,0 +1,299 @@
+/** 及时雨志愿者服务队 — 全局样式 **/
+
+/* ========== 主题色变量 ========== */
+page {
+  /* 主色调 */
+  --primary: #4A90B8;
+  --primary-dark: #3B7CC3;
+  --primary-light: #6BB8A8;
+  --primary-soft: #5BA8A0;
+  --accent-green: #3CB371;
+
+  /* 渐变色 */
+  --gradient-primary: linear-gradient(135deg, #4A90B8, #3CB371);
+  --gradient-hero: linear-gradient(160deg, #3B7CC3 0%, #4A90B8 50%, #3CB371 100%);
+  --gradient-card: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+
+  /* 背景 */
+  --bg-main: #F0F6FB;
+  --bg-white: #FFFFFF;
+  --bg-card: #E8F2FB;
+  --bg-input: #F8FAFD;
+  --bg-tag: #F5F7FA;
+
+  /* 文字 */
+  --text-primary: #2C3E50;
+  --text-secondary: #7F8C8D;
+  --text-hint: #A0A8AB;
+  --text-white: #FFFFFF;
+  --text-white-soft: rgba(255, 255, 255, 0.8);
+  --text-white-light: rgba(255, 255, 255, 0.75);
+
+  /* 语义色 */
+  --orange: #F39C12;
+  --orange-dark: #E67E22;
+  --blue-tag: #3498DB;
+  --green: #27AE60;
+  --green-light: #2ECC71;
+  --red: #E74C3C;
+  --yellow: #F1C40F;
+  --purple: #8E44AD;
+  --gray: #95A5A6;
+  --blue-accent: #5B9BD5;
+  --gray-light: #BDC3C7;
+  --border-hr: #E8E8E8;
+
+  /* 边框 */
+  --border-light: #E8EDF2;
+  --border-divider: #F0F0F0;
+
+  /* 圆角 */
+  --radius-sm: 12rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 40rpx;
+  --radius-full: 44rpx;
+
+  /* 阴影 */
+  --shadow-card: 0 2rpx 16rpx rgba(91, 155, 213, 0.06);
+  --shadow-float: 0 8rpx 32rpx rgba(59, 124, 195, 0.1);
+  --shadow-light: 0 2rpx 12rpx rgba(91, 155, 213, 0.04);
+  --shadow-btn: 0 4rpx 16rpx rgba(74, 144, 184, 0.3);
+  --shadow-bar: 0 -2rpx 16rpx rgba(0, 0, 0, 0.06);
+
+  font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 26rpx;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  height: 100%;
+}
+
+/* ========== 通用容器 ========== */
+.container {
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  background-color: var(--bg-main);
+}
+
+/* ========== 卡片样式 ========== */
+.card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-card);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+}
+
+.card-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ========== 按钮样式 ========== */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: var(--gradient-primary);
+  color: var(--text-white);
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: none;
+  letter-spacing: 2rpx;
+  box-shadow: var(--shadow-btn);
+}
+
+/* Skyline 不支持 :active 伪类，改用 hover-class
+   各按钮使用时加 hover-class="btn-primary-hover" */
+.btn-primary-hover {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: transparent;
+  color: var(--primary);
+  font-size: 28rpx;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  border: 2rpx solid var(--primary);
+}
+
+.btn-danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: var(--red);
+  color: var(--text-white);
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: none;
+}
+
+.btn-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: var(--green);
+  color: var(--text-white);
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: none;
+}
+
+.btn-sm {
+  height: 60rpx;
+  font-size: 24rpx;
+  padding: 0 28rpx;
+  border-radius: 30rpx;
+}
+
+/* ========== 输入框样式 ========== */
+.input-group {
+  margin-bottom: 24rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+}
+
+.input-field {
+  width: 100%;
+  height: 88rpx;
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+/* Skyline 不支持 :focus 伪类，改用 hover-class
+   各输入框使用时加 hover-class="input-field-focus" */
+.input-field-focus {
+  border-color: var(--primary);
+  background: var(--bg-white);
+}
+
+.textarea-field {
+  width: 100%;
+  min-height: 180rpx;
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+/* ========== 分隔线 ========== */
+.divider {
+  height: 1rpx;
+  background: var(--border-divider);
+  margin: 20rpx 0;
+}
+
+/* ========== 底部操作栏 ========== */
+.fixed-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 28rpx;
+  background: var(--bg-white);
+  box-shadow: var(--shadow-bar);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+/* ========== 标签筛选栏 ========== */
+.tabs-bar {
+  display: flex;
+  padding: 16rpx 0;
+  white-space: nowrap;
+}
+
+.tab-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  background: var(--bg-tag);
+  border-radius: var(--radius-xl);
+  margin-right: 16rpx;
+  transition: all 0.2s;
+}
+
+.tab-item.active {
+  background: var(--primary);
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+/* ========== 通用 flex ========== */
+.flex-row {
+  display: flex;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* ========== 间距工具类 ========== */
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mt-32 { margin-top: 32rpx; }
+.mb-16 { margin-bottom: 16rpx; }
+.mb-24 { margin-bottom: 24rpx; }
+
+/* ========== 通用箭头图标 ========== */
+.arrow-right {
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 4rpx solid var(--text-hint);
+  border-right: 4rpx solid var(--text-hint);
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+}

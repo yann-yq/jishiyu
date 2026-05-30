@@ -1,0 +1,9 @@
+<view class="ph-wrap ph-{{role}} {{transparent ? 'ph-transparent' : ''}}" style="padding-top: {{headerPaddingTop}}px;">
+  <view class="ph-bg" wx:if="{{!transparent}}"></view>
+  <view class="ph-content" wx:if="{{!transparent && (title || subtitle)}}" style="min-height: {{menuBtnHeight}}px;">
+    <view class="ph-title-area">
+      <text class="ph-title">{{title}}</text>
+      <text class="ph-subtitle" wx:if="{{subtitle}}">{{subtitle}}</text>
+    </view>
+  </view>
+</view>

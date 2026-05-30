@@ -1,0 +1,113 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))">
+  <view class="submit-page">
+
+    <page-header title="提交报修" subtitle="描述你的电脑问题，我们尽快处理" role="student" />
+
+    <!-- 问题类型选择 -->
+    <view class="form-section">
+      <view class="section-title">📋 选择问题类型</view>
+      <view class="type-grid">
+        <view
+          class="type-item {{selectedType === item.key ? 'active' : ''}}"
+          wx:for="{{problemTypes}}"
+          wx:key="key"
+          data-type="{{item.key}}"
+          bind:tap="selectType"
+        >
+          <view class="type-icon">{{item.icon}}</view>
+          <view class="type-label">{{item.label}}</view>
+        </view>
+      </view>
+      <!-- 问题类型引导描述 -->
+      <view class="type-guide" wx:if="{{selectedType}}">
+        <block wx:for="{{problemTypes}}" wx:key="key">
+          <view wx:if="{{item.key === selectedType}}" class="guide-content">
+            <text class="guide-icon">💡</text>
+            <text class="guide-text">{{item.desc}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 故障描述 -->
+    <view class="form-section">
+      <view class="section-title">📝 故障描述</view>
+      <textarea
+        class="desc-textarea"
+        placeholder="请详细描述电脑出现的故障现象，包括出现频率、报错信息等，越详细越好哦~"
+        value="{{description}}"
+        bindinput="onDescInput"
+        maxlength="500"
+        show-confirm-bar="{{false}}"
+      />
+      <view class="char-count">{{description.length}}/500</view>
+    </view>
+
+    <!-- 上传截图 -->
+    <view class="form-section">
+      <view class="section-title">📸 上传截图/照片（可选）</view>
+      <view class="image-upload">
+        <view
+          class="image-item"
+          wx:for="{{images}}"
+          wx:key="*this"
+          data-idx="{{index}}"
+        >
+          <image
+            src="{{item}}"
+            mode="aspectFill"
+            class="uploaded-image"
+            data-idx="{{index}}"
+            bind:tap="previewImage"
+          />
+          <view class="remove-image" data-idx="{{index}}" bind:tap="removeImage">✕</view>
+        </view>
+        <view class="add-image" bind:tap="chooseImage" wx:if="{{images.length < 3}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">{{images.length}}/3</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 电脑型号 -->
+    <view class="form-section">
+      <view class="section-title">💻 电脑型号</view>
+      <input
+        class="form-input"
+        placeholder="如：联想 ThinkPad X1 Carbon"
+        value="{{computerModel}}"
+        bindinput="onModelInput"
+      />
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-section">
+      <view class="section-title">📞 联系方式</view>
+      <input
+        class="form-input"
+        placeholder="手机号 / 微信号，方便队员联系你"
+        type="text"
+        value="{{contact}}"
+        bindinput="onContactInput"
+      />
+    </view>
+
+    <!-- 期望时间 -->
+    <view class="form-section">
+      <view class="section-title">⏰ 期望处理时间（可选）</view>
+      <picker mode="date" value="{{expectTime}}" start="{{expectTime}}" bindchange="onTimeSelect">
+        <view class="form-input picker-input">
+          {{expectTime || '选择你方便的时间'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-area">
+      <view class="btn-primary {{submitting ? 'disabled' : ''}}" hover-class="btn-primary-hover" bind:tap="submit">
+        {{submitting ? '提交中...' : '确认提交'}}
+      </view>
+    </view>
+
+  </view>
+</scroll-view>

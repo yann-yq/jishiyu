@@ -1,0 +1,56 @@
+<view class="order-card" bind:tap="onTap">
+  <!-- 左侧状态色条 -->
+  <view class="status-bar" style="background-color: {{statusMap[order.status].color}}"></view>
+
+  <!-- 右侧内容 -->
+  <view class="card-body">
+    <view class="card-header">
+      <view class="problem-type-tag" wx:if="{{typeLabels[order.problemType]}}">
+        {{typeLabels[order.problemType].icon || ''}} {{typeLabels[order.problemType].label || order.problemType}}
+      </view>
+      <view class="status-badge" style="background-color: {{statusMap[order.status].bg}}; color: {{statusMap[order.status].color}}">
+        {{statusMap[order.status].label}}
+      </view>
+    </view>
+
+    <view class="card-title">{{order.description}}</view>
+
+    <view class="card-meta">
+      <view class="meta-item">
+        <text class="meta-icon">🖥️</text>
+        <text>{{order.computerModel || '未填写'}}</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-icon">👤</text>
+        <text>{{order.studentName}}</text>
+      </view>
+    </view>
+
+    <view class="card-footer">
+      <text class="create-time">📅 {{order.createTime}}</text>
+      <view class="card-actions" wx:if="{{showActions}}">
+        <!-- 队员：接单按钮 -->
+        <view class="action-btn accept-btn" wx:if="{{role === 'member' && order.status === 'pending_accept'}}" catch:tap="onAccept">
+          接单
+        </view>
+        <!-- 学生：撤回按钮 -->
+        <view class="action-btn cancel-btn" wx:if="{{role === 'student' && (order.status === 'pending_review' || order.status === 'pending_accept')}}" catch:tap="onCancel">
+          撤回
+        </view>
+        <!-- 学生：评价按钮 -->
+        <view class="action-btn review-btn" wx:if="{{role === 'student' && order.status === 'completed'}}" catch:tap="onReview">
+          评价
+        </view>
+        <!-- 队员：更新状态 -->
+        <view class="action-btn process-btn" wx:if="{{role === 'member' && order.status === 'processing'}}" catch:tap="onProcessBtn">
+          处理
+        </view>
+      </view>
+    </view>
+
+    <!-- 队员信息 -->
+    <view class="member-info" wx:if="{{order.memberName}}">
+      <text>🔧 维修队员：{{order.memberName}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,49 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))">
+  <view class="faq-page">
+
+    <page-header title="服务公告 & FAQ" subtitle="常见问题与自助指南" role="student" />
+
+    <!-- 服务公告 -->
+    <view class="section-block" wx:if="{{announcements.length > 0}}">
+      <view class="block-title">📢 服务公告</view>
+      <view class="announce-card" wx:for="{{announcements}}" wx:key="id">
+        <view class="announce-header">
+          <text class="announce-title">{{item.title}}</text>
+          <text class="announce-badge" wx:if="{{item.pinned}}">置顶</text>
+        </view>
+        <view class="announce-content">{{item.content}}</view>
+        <view class="announce-time">发布于 {{item.time}}</view>
+      </view>
+    </view>
+
+    <!-- 常见问题 -->
+    <view class="section-block">
+      <view class="block-title">💡 常见问题</view>
+
+      <view
+        class="faq-item {{activePanel === item.id ? 'active' : ''}}"
+        wx:for="{{faqs}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bind:tap="togglePanel"
+      >
+        <view class="faq-question">
+          <text class="faq-q-icon">Q</text>
+          <text class="faq-q-text">{{item.q}}</text>
+          <text class="faq-arrow">{{activePanel === item.id ? '▼' : '▶'}}</text>
+        </view>
+        <view class="faq-answer" wx:if="{{activePanel === item.id}}">
+          <text class="faq-a-icon">A</text>
+          <text class="faq-a-text">{{item.a}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="faq-footer">
+      <text>没有找到答案？</text>
+      <text class="link-text" bind:tap="goSubmit">去提交报修</text>
+    </view>
+
+  </view>
+</scroll-view>

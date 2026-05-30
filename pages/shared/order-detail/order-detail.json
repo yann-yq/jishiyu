@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "status-badge": "/components/status-badge/status-badge"
+  },
+  "navigationBarTitleText": "工单详情",
+  "navigationStyle": "custom"
+}

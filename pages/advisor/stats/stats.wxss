@@ -1,0 +1,134 @@
+.stats-page { padding-bottom: calc(40rpx + env(safe-area-inset-bottom)); }
+
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding: 24rpx;
+}
+
+.stats-grid stats-card {
+  width: calc(50% - 6rpx);
+}
+
+/* 图表区域 */
+.chart-section {
+  background: var(--bg-white);
+  margin: 0 24rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(91, 155, 213, 0.04);
+}
+
+.chart-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20rpx;
+}
+
+/* 柱状图 */
+.bar-item {
+  margin-bottom: 16rpx;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 8rpx;
+}
+
+.bar-track {
+  height: 28rpx;
+  background: var(--bg-main);
+  border-radius: 14rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 14rpx;
+  transition: width 0.3s;
+}
+
+/* 状态分布 */
+.status-bar-item {
+  margin-bottom: 14rpx;
+}
+
+.sb-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 6rpx;
+}
+
+.sb-track {
+  height: 20rpx;
+  background: var(--bg-main);
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.sb-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-accent), #8DBDE8);
+  border-radius: 10rpx;
+  transition: width 0.3s;
+}
+
+/* 排行 */
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--bg-tag);
+  gap: 16rpx;
+}
+
+.rank-item:last-child { border-bottom: none; }
+
+.rank-num {
+  width: 48rpx;
+  height: 48rpx;
+  background: var(--bg-tag);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.rank-num.first { background: linear-gradient(135deg, var(--yellow), var(--orange)); color: var(--text-white); }
+.rank-num.second { background: linear-gradient(135deg, var(--gray-light), var(--gray)); color: var(--text-white); }
+.rank-num.third { background: linear-gradient(135deg, var(--orange-dark), #D35400); color: var(--text-white); }
+
+.rank-name {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.rank-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+}
+
+.rank-count {
+  font-size: 24rpx;
+  color: var(--blue-accent);
+  font-weight: 600;
+}
+
+.rank-rating {
+  font-size: 22rpx;
+  color: var(--orange);
+}

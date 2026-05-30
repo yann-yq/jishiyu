@@ -1,0 +1,77 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/login/login",
+    "pages/student-home/home",
+    "pages/member-home/home",
+    "pages/advisor-home/home",
+    "pages/profile/profile",
+    "pages/feedback/feedback"
+  ],
+  "subpackages": [
+    {
+      "root": "pages/student",
+      "pages": [
+        "submit/submit",
+        "orders/orders",
+        "faq/faq"
+      ]
+    },
+    {
+      "root": "pages/member",
+      "pages": [
+        "hall/hall",
+        "tasks/tasks"
+      ]
+    },
+    {
+      "root": "pages/advisor",
+      "pages": [
+        "manage/manage",
+        "members/members",
+        "stats/stats"
+      ]
+    },
+    {
+      "root": "pages/shared",
+      "pages": [
+        "order-detail/order-detail",
+        "review/review"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/login/login": {
+      "network": "all",
+      "packages": ["pages/student", "pages/member", "pages/shared"]
+    },
+    "pages/student-home/home": {
+      "network": "wifi",
+      "packages": ["pages/shared"]
+    },
+    "pages/member-home/home": {
+      "network": "wifi",
+      "packages": ["pages/shared"]
+    }
+  },
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "及时雨志愿者服务队",
+    "navigationBarBackgroundColor": "#3B7CC3",
+    "backgroundColor": "#F0F6FB"
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

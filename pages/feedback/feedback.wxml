@@ -1,0 +1,62 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom) - 100rpx)">
+  <view class="feedback-page">
+
+    <!-- 渐变页眉 -->
+    <view class="hero-section">
+      <view class="hero-bg"></view>
+      <view class="status-bar-spacer"></view>
+      <view class="hero-header">
+        <view class="back-btn" bind:tap="navigateBack">
+          <text class="back-icon">←</text>
+        </view>
+        <text class="hero-title">意见反馈</text>
+      </view>
+      <view class="hero-subtitle">你的声音，我们用心聆听</view>
+    </view>
+
+    <!-- 反馈类型选择 -->
+    <view class="section">
+      <view class="section-title">反馈类型</view>
+      <view class="type-row">
+        <view
+          wx:for="{{feedbackTypes}}"
+          wx:key="key"
+          class="type-chip {{selectedType === item.key ? 'active' : ''}}"
+          data-type="{{item.key}}"
+          bind:tap="selectType"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 反馈内容 -->
+    <view class="section">
+      <view class="section-title">详细描述</view>
+      <textarea
+        class="desc-input"
+        placeholder="请详细描述你的建议或遇到的问题..."
+        placeholder-class="placeholder"
+        maxlength="500"
+        value="{{description}}"
+        bind:input="onDescInput"
+      ></textarea>
+      <view class="char-count">{{description.length}}/500</view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="section">
+      <view class="section-title">联系方式（选填）</view>
+      <input
+        class="contact-input"
+        placeholder="手机号或微信号，方便我们联系你"
+        value="{{contact}}"
+        bind:input="onContactInput"
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="btn-section">
+      <button class="submit-btn" bind:tap="submit" loading="{{submitting}}">提交反馈</button>
+    </view>
+
+  </view>
+</scroll-view>

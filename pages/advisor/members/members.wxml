@@ -1,0 +1,32 @@
+<scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))">
+  <view class="members-page">
+
+    <page-header title="队员管理" subtitle="查看队员信息与统计" role="advisor" />
+
+    <view class="member-list">
+      <view class="member-card" wx:for="{{members}}" wx:key="id">
+        <view class="member-avatar">{{item.name[0]}}</view>
+        <view class="member-info">
+          <view class="member-name">{{item.name}}</view>
+          <view class="member-phone">{{item.phone}}</view>
+          <view class="member-join">加入时间：{{item.joinDate}}</view>
+        </view>
+        <view class="member-stats-row">
+          <view class="member-stat">
+            <text class="ms-num">{{item.totalOrders}}</text>
+            <text class="ms-label">总接单</text>
+          </view>
+          <view class="member-stat">
+            <text class="ms-num orange">{{item.processingOrders}}</text>
+            <text class="ms-label">处理中</text>
+          </view>
+          <view class="member-stat">
+            <text class="ms-num green">{{item.completedOrders}}</text>
+            <text class="ms-label">已完成</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>

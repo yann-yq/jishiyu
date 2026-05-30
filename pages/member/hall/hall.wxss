@@ -1,0 +1,44 @@
+.hall-page { padding-bottom: 20rpx; }
+
+.filter-bar {
+  background: var(--bg-white);
+  padding: 16rpx 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.filter-scroll {
+  white-space: nowrap;
+  padding: 0 24rpx;
+}
+
+.filter-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 22rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  background: var(--bg-tag);
+  border-radius: 32rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.filter-item.active {
+  background: var(--blue-accent);
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.order-list {
+  padding: 16rpx 24rpx;
+}
+
+.order-list.is-empty {
+  min-height: calc(100vh - env(safe-area-inset-bottom) - 100rpx);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
