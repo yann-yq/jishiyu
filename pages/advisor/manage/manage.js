@@ -26,11 +26,13 @@ Component({
   lifetimes: {
     attached() {
       const store = app.globalData.store
-      this.setData({ members: store.getMemberList(), searchHistory: util.getSearchHistory() })
+      this.setData({ searchHistory: util.getSearchHistory() })
+      this._loadMembers()
     },
     show() {
       this.loadOrders()
       this.setData({ searchHistory: util.getSearchHistory() })
+      this._loadMembers()
     }
   },
 
@@ -47,7 +49,13 @@ Component({
         orders = store.getOrdersByStatus(this.data.activeTab)
       }
 
-      this.setData({ orders, members: store.getMemberList(), statusMap: store.getStatusMap() })
+      this.setData({ orders, statusMap: store.getStatusMap() })
+    },
+
+    async _loadMembers() {
+      const store = app.globalData.store
+      const members = await store.getMembersFromCloud()
+      this.setData({ members })
     },
 
     onSearchInput(e) {

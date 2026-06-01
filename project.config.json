@@ -4,7 +4,12 @@
   "cloudfunctionRoot": "cloudfunctions/",
   "libVersion": "trial",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      { "type": "file", "value": "jest.config.js" },
+      { "type": "file", "value": "jest.setup.js" },
+      { "type": "file", "value": "babel.config.js" },
+      { "type": "folder", "value": "__tests__" }
+    ],
     "include": []
   },
   "setting": {
@@ -27,7 +32,7 @@
     "minifyWXSS": true,
     "minifyWXML": true,
     "localPlugins": false,
-    "condition": false,
+    "condition": true,
     "swc": false,
     "disableSWC": true,
     "disableUseStrict": false,
@@ -38,5 +43,8 @@
     "tabIndent": "auto",
     "tabSize": 2
   },
-  "simulatorPluginLibVersion": {}
+  "simulatorPluginLibVersion": {
+    "wxext14566970e7e9f62": "2.27.3"
+  },
+  "projectArchitecture": "miniprogram"
 }

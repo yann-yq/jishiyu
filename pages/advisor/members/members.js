@@ -2,17 +2,29 @@ const app = getApp()
 
 Component({
   data: {
-    members: []
+    members: [],
+    loading: true
   },
 
   lifetimes: {
+    attached() {
+      this._loadMembers()
+    }
+  },
+
+  pageLifetimes: {
     show() {
-      const store = app.globalData.store
-      this.setData({ members: store.getMemberStats() })
+      this._loadMembers()
     }
   },
 
   methods: {
-    // 保留用于后续扩展（添加/移除队员）
+    async _loadMembers() {
+      this.setData({ loading: true })
+      const store = app.globalData.store
+      const members = await store.getMembersFromCloud()
+      console.log('[队员管理] 云端队员:', members)
+      this.setData({ members, loading: false })
+    }
   }
 })

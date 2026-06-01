@@ -3,23 +3,12 @@
  * 预设学生/队员/顾问用户、工单数据、公告FAQ
  */
 
-// ========== 预设用户 ==========
-const students = [
-  { id: 's001', name: '张三', phone: '138****6789', department: '计算机科学与技术', grade: '2023级' },
-  { id: 's002', name: '李四', phone: '159****8901', department: '软件工程', grade: '2022级' },
-  { id: 's003', name: '王五', phone: '177****2345', department: '网络工程', grade: '2024级' }
-]
+// ========== 预设用户（全部来自云端注册，本地仅用作离线兜底） ==========
+const students = []
 
-const members = [
-  { id: 'm001', name: '赵六', phone: '186****4567', role: '队员', joinDate: '2023-09', orderCount: 23, rating: 4.8 },
-  { id: 'm002', name: '钱七', phone: '135****7890', role: '队员', joinDate: '2023-09', orderCount: 18, rating: 4.6 },
-  { id: 'm003', name: '孙八', phone: '152****0123', role: '队员', joinDate: '2024-03', orderCount: 11, rating: 4.9 }
-]
+const members = []
 
-const advisors = [
-  { id: 'a001', name: '周顾问', phone: '139****3456', role: '顾问', joinDate: '2022-09' },
-  { id: 'a002', name: '吴顾问', phone: '158****6789', role: '顾问', joinDate: '2022-09' }
-]
+const advisors = []
 
 // 问题类型定义
 const problemTypes = [

@@ -831,6 +831,37 @@ const store = {
     catch (e) { console.error('getMemberStats error:', e); return [] }
   },
 
+  /** 从云端加载真实队员列表 */
+  async getMembersFromCloud() {
+    const d = _getDb()
+    if (!d) return this.getMemberStats()
+    try {
+      const res = await d.collection('users').where({ role: 'member' }).get()
+      const cloudMembers = (res.data || []).map(m => ({
+        id: m._id,
+        name: m.name || m.nickName || '未知',
+        phone: m.phone || '',
+        department: m.department || '',
+        joinDate: m.joinDate || '',
+        rating: m.rating || 0,
+        orderCount: m.orderCount || 0
+      }))
+      // 合并本地工单统计
+      return cloudMembers.map(m => {
+        const memberOrders = orders.filter(o => o.assignedMember === m.id)
+        return {
+          ...m,
+          totalOrders: memberOrders.length,
+          completedOrders: memberOrders.filter(o => o.status === 'completed' || o.status === 'reviewed').length,
+          processingOrders: memberOrders.filter(o => o.status === 'processing').length
+        }
+      }).sort((a, b) => b.completedOrders - a.completedOrders)
+    } catch (e) {
+      console.error('getMembersFromCloud error:', e)
+      return this.getMemberStats()
+    }
+  },
+
   // ========== 辅助方法 ==========
 
   _getMemberName(id) {

@@ -4,41 +4,84 @@
     <page-header title="数据统计" subtitle="服务数据图表分析" role="advisor" />
 
     <!-- 核心指标 -->
-    <view class="stats-grid">
-      <stats-card label="总工单" value="{{stats.total}}" icon="chart" color="#5B9BD5" />
-      <stats-card label="待审核" value="{{stats.pendingReview}}" icon="list" color="#F39C12" />
-      <stats-card label="处理中" value="{{stats.processing}}" icon="wrench" color="#E67E22" />
-      <stats-card label="已完成" value="{{stats.completed}}" icon="check" color="#27AE60" />
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">核心指标</view>
+      </view>
+      <view class="stats-grid">
+        <stats-card label="总工单" value="{{stats.total}}" icon="chart" color="#5B9BD5" />
+        <stats-card label="待审核" value="{{stats.pendingReview}}" icon="list" color="#F39C12" />
+        <stats-card label="处理中" value="{{stats.processing}}" icon="wrench" color="#E67E22" />
+        <stats-card label="已完成" value="{{stats.completed}}" icon="check" color="#27AE60" />
+      </view>
     </view>
 
     <!-- 工单类型分布 -->
-    <view class="chart-section">
-      <view class="chart-title"><icon name="chart" size="28" /> 工单类型分布</view>
-      <simple-chart data="{{chartTypeData}}" maxVal="{{maxTypeCount}}" barHeight="32" gap="16" />
-    </view>
-
-    <!-- 工单状态分布 -->
-    <view class="chart-section">
-      <view class="chart-title"><icon name="chart" size="28" /> 工单状态分布</view>
-      <simple-chart data="{{chartStatusData}}" maxVal="{{maxStatusCount}}" barHeight="24" gap="10" />
-    </view>
-
-    <!-- 队员接单排行 -->
-    <view class="chart-section">
-      <view class="chart-title"><icon name="award" size="28" /> 队员接单排行</view>
-      <view class="rank-list">
-        <view class="rank-item" wx:for="{{memberStats}}" wx:key="id">
-          <view class="rank-num {{index === 0 ? 'first' : index === 1 ? 'second' : index === 2 ? 'third' : ''}}">
-            {{index + 1}}
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">工单类型分布</view>
+        <view class="section-sub">共 {{stats.total}} 单</view>
+      </view>
+      <view class="bar-chart">
+        <view class="bar-item" wx:for="{{typeStats}}" wx:key="key">
+          <view class="bar-header">
+            <text class="bar-label">{{item.icon || ''}} {{item.label}}</text>
+            <text class="bar-count">{{item.count}} 单</text>
           </view>
-          <view class="rank-name">{{item.name}}</view>
-          <view class="rank-stats">
-            <text class="rank-count">{{item.completedOrders}} 完成</text>
-            <view class="rank-rating"><icon name="star" size="18" color="#F1C40F" /> {{item.rating}}</view>
+          <view class="bar-track">
+            <view class="bar-fill" style="width: {{item.count / maxTypeCount * 100}}%" />
           </view>
         </view>
       </view>
     </view>
 
+    <!-- 工单状态分布 -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">工单状态分布</view>
+      </view>
+      <view class="status-grid">
+        <view class="status-chip {{item.key}}" wx:for="{{statusStats}}" wx:key="key">
+          <text class="sc-label">{{item.label}}</text>
+          <text class="sc-count">{{item.count}}</text>
+          <text class="sc-percent">{{item.percent}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 队员接单排行 -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">队员接单排行</view>
+      </view>
+      <empty-state wx:if="{{memberStats.length === 0}}" icon="member" text="暂无队员数据" subtext="队员注册并接单后，排行将在此展示" />
+      <view class="rank-list" wx:else>
+        <view class="rank-item" wx:for="{{memberStats}}" wx:key="id">
+          <view class="rank-badge {{index < 3 ? 'top' + (index + 1) : ''}}">
+            <text>{{index + 1}}</text>
+          </view>
+          <view class="rank-info">
+            <text class="rank-name">{{item.name}}</text>
+            <text class="rank-phone">{{item.phone}}</text>
+          </view>
+          <view class="rank-numbers">
+            <view class="rn-item">
+              <text class="rn-val">{{item.totalOrders}}</text>
+              <text class="rn-tip">总接单</text>
+            </view>
+            <view class="rn-item">
+              <text class="rn-val orange">{{item.processingOrders}}</text>
+              <text class="rn-tip">处理中</text>
+            </view>
+            <view class="rn-item">
+              <text class="rn-val green">{{item.completedOrders}}</text>
+              <text class="rn-tip">已完成</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-safe"></view>
   </view>
 </scroll-view>
