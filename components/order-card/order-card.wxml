@@ -1,4 +1,4 @@
-<view class="order-card" bind:tap="onTap">
+<view class="order-card" bind:tap="onTap" style="animation-delay: {{index * 0.06}}s">
   <!-- 左侧状态色条 -->
   <view class="status-bar" style="background-color: {{statusMap[order.status].color}}"></view>
 
@@ -6,7 +6,7 @@
   <view class="card-body">
     <view class="card-header">
       <view class="problem-type-tag" wx:if="{{typeLabels[order.problemType]}}">
-        {{typeLabels[order.problemType].icon || ''}} {{typeLabels[order.problemType].label || order.problemType}}
+        <icon name="{{typeLabels[order.problemType].icon || 'file'}}" size="20" /> {{typeLabels[order.problemType].label || order.problemType}}
       </view>
       <view class="status-badge" style="background-color: {{statusMap[order.status].bg}}; color: {{statusMap[order.status].color}}">
         {{statusMap[order.status].label}}
@@ -17,17 +17,17 @@
 
     <view class="card-meta">
       <view class="meta-item">
-        <text class="meta-icon">🖥️</text>
+        <icon name="computer" size="22" />
         <text>{{order.computerModel || '未填写'}}</text>
       </view>
       <view class="meta-item">
-        <text class="meta-icon">👤</text>
+        <icon name="user" size="22" />
         <text>{{order.studentName}}</text>
       </view>
     </view>
 
     <view class="card-footer">
-      <text class="create-time">📅 {{order.createTime}}</text>
+      <view class="create-time"><icon name="calendar" size="20" /> {{order.createTime}}</view>
       <view class="card-actions" wx:if="{{showActions}}">
         <!-- 队员：接单按钮 -->
         <view class="action-btn accept-btn" wx:if="{{role === 'member' && order.status === 'pending_accept'}}" catch:tap="onAccept">
@@ -50,7 +50,7 @@
 
     <!-- 队员信息 -->
     <view class="member-info" wx:if="{{order.memberName}}">
-      <text>🔧 维修队员：{{order.memberName}}</text>
+      <icon name="wrench" size="22" /> <text>维修队员：{{order.memberName}}</text>
     </view>
   </view>
 </view>

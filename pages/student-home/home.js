@@ -6,7 +6,8 @@ Page({
     user: null,
     announcements: [],
     todayCount: 0,
-    waitCount: 0
+    waitCount: 0,
+    loading: true
   },
 
   onLoad() { this.loadData() },
@@ -24,7 +25,8 @@ Page({
       user,
       announcements,
       todayCount: stats.todayNew,
-      waitCount: orders.filter(o => o.status !== 'cancelled' && o.status !== 'rejected' && o.status !== 'reviewed').length
+      waitCount: orders.filter(o => o.status !== 'cancelled' && o.status !== 'rejected' && o.status !== 'reviewed').length,
+      loading: false
     })
   },
 

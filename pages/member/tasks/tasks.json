@@ -2,7 +2,8 @@
   "usingComponents": {
     "order-card": "/components/order-card/order-card",
     "empty-state": "/components/empty-state/empty-state",
-    "page-header": "/components/page-header/page-header"
+    "page-header": "/components/page-header/page-header",
+    "icon": "/components/icon/icon"
   },
   "navigationBarTitleText": "我的接单",
   "navigationStyle": "custom"

@@ -3,15 +3,28 @@
   bindtouchmove="onTouchMove"
   bindtouchend="onTouchEnd">
   <view class="splash-bg"></view>
+
+  <!-- 雨滴粒子 -->
+  <view class="rain-container">
+    <view class="rain-drop r1"></view>
+    <view class="rain-drop r2"></view>
+    <view class="rain-drop r3"></view>
+    <view class="rain-drop r4"></view>
+    <view class="rain-drop r5"></view>
+    <view class="rain-drop r6"></view>
+    <view class="rain-drop r7"></view>
+    <view class="rain-drop r8"></view>
+  </view>
+
   <view class="splash-content {{swiping ? 'swipe-up' : ''}}">
     <image class="splash-logo" src="/images/logo.png" mode="aspectFit"></image>
     <view class="splash-title">及时雨</view>
     <view class="splash-subtitle">志愿者服务队</view>
-    <view class="splash-desc">你的电脑问题，我们来解决</view>
   </view>
   <view class="swipe-indicator {{swiping ? 'fade-out' : ''}}">
     <view class="swipe-icon"></view>
     <text class="swipe-text">上滑进入</text>
   </view>
+
   <view class="splash-footer">西南大学 计算机与信息科学学院 软件学院</view>
 </view>

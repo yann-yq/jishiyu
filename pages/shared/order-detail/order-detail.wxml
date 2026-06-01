@@ -10,7 +10,7 @@
         wx:for-index="flowIndex"
       >
         <view class="flow-dot">
-          <text>{{item.icon}}</text>
+          <icon name="{{item.icon}}" size="24" color="{{flowIndex <= currentFlowIndex ? '#4A90B8' : '#D1D5DB'}}" />
         </view>
         <view class="flow-line" wx:if="{{flowIndex < statusFlow.length - 1}}"></view>
         <view class="flow-label">{{item.label}}</view>
@@ -25,18 +25,18 @@
       </view>
 
       <view class="info-row">
-        <text class="info-label">📋 问题类型</text>
+        <view class="info-label"><icon name="list" size="26" style="margin-right:8rpx" />问题类型</view>
         <text class="info-value">{{(typeLabels[order.problemType] || {}).label || order.problemType}}</text>
       </view>
 
       <view class="info-row">
-        <text class="info-label">📝 故障描述</text>
+        <view class="info-label"><icon name="edit" size="26" style="margin-right:8rpx" />故障描述</view>
         <text class="info-value">{{order.description}}</text>
       </view>
 
       <!-- 上传图片 -->
       <view class="info-images" wx:if="{{order.images && order.images.length > 0}}">
-        <text class="info-label">📸 上传截图</text>
+        <view class="info-label"><icon name="camera" size="26" style="margin-right:8rpx" />上传截图</view>
         <view class="image-grid">
           <image
             wx:for="{{order.images}}"
@@ -51,54 +51,54 @@
       </view>
 
       <view class="info-row" wx:if="{{order.computerModel}}">
-        <text class="info-label">💻 电脑型号</text>
+        <view class="info-label"><icon name="computer" size="26" style="margin-right:8rpx" />电脑型号</view>
         <text class="info-value">{{order.computerModel}}</text>
       </view>
 
       <view class="info-row">
-        <text class="info-label">👤 报修学生</text>
+        <view class="info-label"><icon name="user" size="26" style="margin-right:8rpx" />报修学生</view>
         <text class="info-value">{{order.studentName}}</text>
       </view>
 
       <view class="info-row">
-        <text class="info-label">📞 联系方式</text>
+        <view class="info-label"><icon name="phone" size="26" style="margin-right:8rpx" />联系方式</view>
         <text class="info-value highlight" bind:tap="copyPhone" data-phone="{{order.studentPhone}}">{{order.studentPhone}}</text>
       </view>
 
       <view class="info-row" wx:if="{{order.memberName}}">
-        <text class="info-label">🔧 维修队员</text>
+        <view class="info-label"><icon name="wrench" size="26" style="margin-right:8rpx" />维修队员</view>
         <text class="info-value">{{order.memberName}}</text>
       </view>
 
       <view class="info-row" wx:if="{{order.memberPhone}}">
-        <text class="info-label">📞 队员联系方式</text>
+        <view class="info-label"><icon name="phone" size="26" style="margin-right:8rpx" />队员联系方式</view>
         <text class="info-value highlight" bind:tap="callPhone" data-phone="{{order.memberPhone}}">{{order.memberPhone}}</text>
       </view>
 
       <view class="info-row" wx:if="{{order.expectTime}}">
-        <text class="info-label">⏰ 期望时间</text>
+        <view class="info-label"><icon name="clock" size="26" style="margin-right:8rpx" />期望时间</view>
         <text class="info-value">{{order.expectTime}}</text>
       </view>
 
       <view class="info-row" wx:if="{{order.processNote}}">
-        <text class="info-label">🔧 处理说明</text>
+        <view class="info-label"><icon name="edit" size="26" style="margin-right:8rpx" />处理说明</view>
         <text class="info-value">{{order.processNote}}</text>
       </view>
 
       <view class="info-row" wx:if="{{order.rating}}">
-        <text class="info-label">⭐ 评分</text>
+        <view class="info-label"><icon name="star" size="26" style="margin-right:8rpx" />评分</view>
         <text class="info-value">{{order.rating}} 星</text>
       </view>
 
       <view class="info-row" wx:if="{{order.review}}">
-        <text class="info-label">💬 评价</text>
+        <view class="info-label"><icon name="chat" size="26" style="margin-right:8rpx" />评价</view>
         <text class="info-value">{{order.review}}</text>
       </view>
     </view>
 
     <!-- 处理时间线 -->
     <view class="timeline-card">
-      <view class="timeline-title">📜 处理日志</view>
+      <view class="timeline-title"><icon name="clock" size="28" style="margin-right:8rpx" />处理日志</view>
       <view class="timeline-list">
         <view class="timeline-item" wx:for="{{order.timeline}}" wx:key="index">
           <view class="tl-dot"></view>

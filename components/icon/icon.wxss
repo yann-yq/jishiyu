@@ -1,0 +1,19 @@
+/**
+ * icon — Emoji 图标组件
+ *
+ * 统一图标渲染，iOS/Android 下 Emoji 风格虽有差异但整体可接受。
+ * 用法: <icon name="home" size="40" />
+ */
+.icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.icon-emoji {
+  line-height: 1;
+  text-align: center;
+}

@@ -24,6 +24,7 @@
         <order-card
           wx:for="{{orders}}"
           wx:key="id"
+          index="{{index}}"
           order="{{item}}"
           role="student"
           showActions="{{true}}"
@@ -37,7 +38,7 @@
 
       <empty-state
         wx:else
-        icon="📭"
+        icon="file"
         title="暂无工单"
         desc="还没有此状态的工单哦~"
       />

@@ -3,7 +3,8 @@
     "order-card": "/components/order-card/order-card",
     "empty-state": "/components/empty-state/empty-state",
     "status-badge": "/components/status-badge/status-badge",
-    "page-header": "/components/page-header/page-header"
+    "page-header": "/components/page-header/page-header",
+    "icon": "/components/icon/icon"
   },
   "navigationBarTitleText": "工单管理",
   "navigationStyle": "custom"

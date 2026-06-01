@@ -20,7 +20,7 @@
           wx:key="*this"
           data-rating="{{item}}"
           bind:tap="setRating"
-        >★</view>
+        ><icon name="star" size="60" color="{{index < rating ? '#F1C40F' : '#E5E7EB'}}" /></view>
       </view>
       <view class="rating-text">
         {{rating === 0 ? '请点击星星评分' : rating === 5 ? '非常满意！' : rating >= 4 ? '满意' : rating >= 3 ? '一般' : rating >= 2 ? '较差' : '非常不满意'}}

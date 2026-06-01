@@ -23,12 +23,12 @@ const advisors = [
 
 // 问题类型定义
 const problemTypes = [
-  { key: 'system', label: '系统故障', icon: '💻', desc: '系统蓝屏、无法开机、系统卡顿、自动重启等操作系统相关问题' },
-  { key: 'hardware', label: '硬件故障', icon: '🔧', desc: '键盘失灵、屏幕花屏、电池不充电、散热异常等硬件问题' },
-  { key: 'network', label: '网络问题', icon: '🌐', desc: '无法连接校园网、WiFi频繁掉线、IP地址冲突等网络相关问题。请先确认是否已连接校园网WiFi' },
-  { key: 'software', label: '软件安装', icon: '📦', desc: 'Office激活、专业软件安装、开发环境配置等软件安装与配置问题' },
-  { key: 'virus', label: '病毒查杀', icon: '🛡️', desc: '电脑中毒、弹窗广告、浏览器劫持、文件被加密等安全问题' },
-  { key: 'other', label: '其他问题', icon: '📋', desc: '数据恢复、电脑清灰、硬件升级咨询等不在以上分类中的问题' }
+  { key: 'system', label: '系统故障', icon: 'computer', desc: '系统蓝屏、无法开机、系统卡顿、自动重启等操作系统相关问题' },
+  { key: 'hardware', label: '硬件故障', icon: 'wrench', desc: '键盘失灵、屏幕花屏、电池不充电、散热异常等硬件问题' },
+  { key: 'network', label: '网络问题', icon: 'wifi', desc: '无法连接校园网、WiFi频繁掉线、IP地址冲突等网络相关问题。请先确认是否已连接校园网WiFi' },
+  { key: 'software', label: '软件安装', icon: 'package', desc: 'Office激活、专业软件安装、开发环境配置等软件安装与配置问题' },
+  { key: 'virus', label: '病毒查杀', icon: 'shield', desc: '电脑中毒、弹窗广告、浏览器劫持、文件被加密等安全问题' },
+  { key: 'other', label: '其他问题', icon: 'list', desc: '数据恢复、电脑清灰、硬件升级咨询等不在以上分类中的问题' }
 ]
 
 // 快速报修模板
@@ -101,11 +101,11 @@ const statusMap = {
 
 // 状态流转节点
 const statusFlow = [
-  { key: 'pending_review', label: '待审核', icon: '📋' },
-  { key: 'pending_accept', label: '待接单', icon: '📌' },
-  { key: 'processing', label: '处理中', icon: '🔧' },
-  { key: 'completed', label: '已完成', icon: '✅' },
-  { key: 'reviewed', label: '已评价', icon: '⭐' }
+  { key: 'pending_review', label: '待审核', icon: 'list' },
+  { key: 'pending_accept', label: '待接单', icon: 'pin' },
+  { key: 'processing', label: '处理中', icon: 'wrench' },
+  { key: 'completed', label: '已完成', icon: 'check' },
+  { key: 'reviewed', label: '已评价', icon: 'star' }
 ]
 
 module.exports = {

@@ -1,0 +1,8 @@
+<view class="chart-container">
+  <canvas
+    type="2d"
+    id="chart-canvas"
+    class="chart-canvas"
+    style="width: {{canvasWidth}}px; height: {{canvasHeight}}px"
+  />
+</view>

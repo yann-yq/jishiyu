@@ -12,6 +12,22 @@
           </view>
           <view class="switch-btn" bind:tap="switchRole">切换身份</view>
         </view>
+        <view class="hero-stats">
+          <view class="hero-stat-item">
+            <text class="hs-num">{{stats.pendingReview || 0}}</text>
+            <text class="hs-label">待审核</text>
+          </view>
+          <view class="hero-stat-divider"></view>
+          <view class="hero-stat-item">
+            <text class="hs-num">{{stats.processing || 0}}</text>
+            <text class="hs-label">处理中</text>
+          </view>
+          <view class="hero-stat-divider"></view>
+          <view class="hero-stat-item">
+            <text class="hs-num">{{stats.total || 0}}</text>
+            <text class="hs-label">总工单</text>
+          </view>
+        </view>
       </view>
     </view>
 
@@ -22,42 +38,82 @@
 
     <block wx:if="{{mode === 'manage'}}">
       <view class="stats-grid">
-        <stats-card label="待审核" value="{{stats.pendingReview}}" icon="review" color="#F39C12" />
-        <stats-card label="处理中" value="{{stats.processing}}" icon="process" color="#E67E22" />
-        <stats-card label="已完成" value="{{stats.completed}}" icon="done" color="#27AE60" />
-        <stats-card label="总工单" value="{{stats.total}}" icon="total" color="#4A90B8" />
+        <stats-card label="待审核" value="{{stats.pendingReview}}" icon="clock" color="#F39C12" />
+        <stats-card label="处理中" value="{{stats.processing}}" icon="wrench" color="#E67E22" />
+        <stats-card label="已完成" value="{{stats.completed}}" icon="check" color="#27AE60" />
+        <stats-card label="总工单" value="{{stats.total}}" icon="chart" color="#4A90B8" />
       </view>
-      <view class="manage-actions">
-        <view class="manage-card review-card" bind:tap="goManage">
-          <view class="mc-icon-dot review-dot"></view>
-          <view class="mc-info"><text class="mc-title">工单管理</text><text class="mc-desc">审核、驳回、分配工单</text></view>
-          <view class="mc-badge" wx:if="{{stats.pendingReview > 0}}">{{stats.pendingReview}}条待审</view>
+      <view class="action-cards">
+        <view class="action-card" bind:tap="goManage">
+          <view class="ac-left">
+            <view class="ac-icon review-icon"><icon name="list" size="36" /></view>
+            <view class="ac-info">
+              <text class="ac-title">工单管理</text>
+              <text class="ac-desc">审核、驳回、分配工单</text>
+            </view>
+          </view>
+          <view class="ac-right">
+            <view class="ac-badge orange" wx:if="{{stats.pendingReview > 0}}">{{stats.pendingReview}}条待审</view>
+            <icon name="chevron-right" size="24" color="#BDC3C7" />
+          </view>
         </view>
-        <view class="manage-card member-card" bind:tap="goMembers">
-          <view class="mc-icon-dot members-dot"></view>
-          <view class="mc-info"><text class="mc-title">队员管理</text><text class="mc-desc">查看队员列表和统计</text></view>
+        <view class="action-card" bind:tap="goMembers">
+          <view class="ac-left">
+            <view class="ac-icon members-icon"><icon name="user" size="36" /></view>
+            <view class="ac-info">
+              <text class="ac-title">队员管理</text>
+              <text class="ac-desc">查看队员列表和统计</text>
+            </view>
+          </view>
+          <view class="ac-right">
+            <icon name="chevron-right" size="24" color="#BDC3C7" />
+          </view>
         </view>
-        <view class="manage-card stats-card" bind:tap="goStats">
-          <view class="mc-icon-dot stats-dot"></view>
-          <view class="mc-info"><text class="mc-title">数据统计</text><text class="mc-desc">服务数据图表分析</text></view>
+        <view class="action-card" bind:tap="goStats">
+          <view class="ac-left">
+            <view class="ac-icon stats-icon"><icon name="chart" size="36" /></view>
+            <view class="ac-info">
+              <text class="ac-title">数据统计</text>
+              <text class="ac-desc">服务数据图表分析</text>
+            </view>
+          </view>
+          <view class="ac-right">
+            <icon name="chevron-right" size="24" color="#BDC3C7" />
+          </view>
         </view>
       </view>
     </block>
 
     <block wx:if="{{mode === 'member'}}">
       <view class="stats-row">
-        <stats-card label="总接单" value="{{memberStats.total}}" icon="total" color="#4A90B8" />
-        <stats-card label="处理中" value="{{memberStats.processing}}" icon="process" color="#E67E22" />
-        <stats-card label="已完成" value="{{memberStats.completed}}" icon="done" color="#27AE60" />
+        <stats-card label="总接单" value="{{memberStats.total}}" icon="chart" color="#4A90B8" />
+        <stats-card label="处理中" value="{{memberStats.processing}}" icon="wrench" color="#E67E22" />
+        <stats-card label="已完成" value="{{memberStats.completed}}" icon="check" color="#27AE60" />
       </view>
-      <view class="manage-actions">
-        <view class="manage-card hall-card" bind:tap="goHall">
-          <view class="mc-icon-dot hall-dot"></view>
-          <view class="mc-info"><text class="mc-title">工单大厅</text><text class="mc-desc">接单处理电脑问题</text></view>
+      <view class="action-cards">
+        <view class="action-card" bind:tap="goHall">
+          <view class="ac-left">
+            <view class="ac-icon hall-icon"><icon name="list" size="36" /></view>
+            <view class="ac-info">
+              <text class="ac-title">工单大厅</text>
+              <text class="ac-desc">接单处理电脑问题</text>
+            </view>
+          </view>
+          <view class="ac-right">
+            <icon name="chevron-right" size="24" color="#BDC3C7" />
+          </view>
         </view>
-        <view class="manage-card task-card" bind:tap="goTasks">
-          <view class="mc-icon-dot task-dot"></view>
-          <view class="mc-info"><text class="mc-title">我的接单</text><text class="mc-desc">管理已接工单</text></view>
+        <view class="action-card" bind:tap="goTasks">
+          <view class="ac-left">
+            <view class="ac-icon task-icon"><icon name="check" size="36" /></view>
+            <view class="ac-info">
+              <text class="ac-title">我的接单</text>
+              <text class="ac-desc">管理已接工单</text>
+            </view>
+          </view>
+          <view class="ac-right">
+            <icon name="chevron-right" size="24" color="#BDC3C7" />
+          </view>
         </view>
       </view>
     </block>
@@ -68,11 +124,15 @@
 <!-- 底部导航 -->
 <view class="bottom-nav">
   <view class="bn-item active">
-    <text class="bn-icon">🏠</text>
+    <icon name="home" size="40" />
     <text class="bn-text">首页</text>
   </view>
+  <view class="bn-item" bind:tap="goManage">
+    <icon name="list" size="40" />
+    <text class="bn-text">管理</text>
+  </view>
   <view class="bn-item" bind:tap="goProfile">
-    <text class="bn-icon">👤</text>
+    <icon name="user" size="40" />
     <text class="bn-text">我的</text>
   </view>
 </view>

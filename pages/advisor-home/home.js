@@ -6,15 +6,13 @@ Page({
     user: null,
     mode: 'manage',
     stats: {},
-    memberStats: {}
+    memberStats: {},
+    loading: true
   },
 
   onLoad() { this.loadData() },
 
   onShow() {
-    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-      this.getTabBar().updateTabs()
-    }
     this.loadData()
   },
 
@@ -28,7 +26,7 @@ Page({
     memberStats.total = orders.length
     memberStats.processing = orders.filter(o => o.status === 'processing').length
     memberStats.completed = orders.filter(o => o.status === 'completed' || o.status === 'reviewed').length
-    this.setData({ user, stats, memberStats })
+    this.setData({ user, stats, memberStats, loading: false })
   },
 
   switchMode(e) {

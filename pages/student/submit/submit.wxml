@@ -5,7 +5,7 @@
 
     <!-- 问题类型选择 -->
     <view class="form-section">
-      <view class="section-title">📋 选择问题类型</view>
+      <view class="section-title"><icon name="list" size="28" style="margin-right:8rpx" />选择问题类型</view>
       <view class="type-grid">
         <view
           class="type-item {{selectedType === item.key ? 'active' : ''}}"
@@ -14,7 +14,7 @@
           data-type="{{item.key}}"
           bind:tap="selectType"
         >
-          <view class="type-icon">{{item.icon}}</view>
+          <icon name="{{item.icon}}" size="36" />
           <view class="type-label">{{item.label}}</view>
         </view>
       </view>
@@ -22,7 +22,7 @@
       <view class="type-guide" wx:if="{{selectedType}}">
         <block wx:for="{{problemTypes}}" wx:key="key">
           <view wx:if="{{item.key === selectedType}}" class="guide-content">
-            <text class="guide-icon">💡</text>
+            <icon name="info" size="24" color="#4A90B8" />
             <text class="guide-text">{{item.desc}}</text>
           </view>
         </block>
@@ -31,7 +31,7 @@
 
     <!-- 故障描述 -->
     <view class="form-section">
-      <view class="section-title">📝 故障描述</view>
+      <view class="section-title"><icon name="edit" size="28" style="margin-right:8rpx" />故障描述</view>
       <textarea
         class="desc-textarea"
         placeholder="请详细描述电脑出现的故障现象，包括出现频率、报错信息等，越详细越好哦~"
@@ -45,7 +45,7 @@
 
     <!-- 上传截图 -->
     <view class="form-section">
-      <view class="section-title">📸 上传截图/照片（可选）</view>
+      <view class="section-title"><icon name="camera" size="28" style="margin-right:8rpx" />上传截图/照片（可选）</view>
       <view class="image-upload">
         <view
           class="image-item"
@@ -60,10 +60,10 @@
             data-idx="{{index}}"
             bind:tap="previewImage"
           />
-          <view class="remove-image" data-idx="{{index}}" bind:tap="removeImage">✕</view>
+          <view class="remove-image" data-idx="{{index}}" bind:tap="removeImage"><icon name="close" size="20" color="#fff" /></view>
         </view>
         <view class="add-image" bind:tap="chooseImage" wx:if="{{images.length < 3}}">
-          <text class="add-icon">+</text>
+          <icon name="plus" size="44" color="#BDC3C7" />
           <text class="add-text">{{images.length}}/3</text>
         </view>
       </view>
@@ -71,7 +71,7 @@
 
     <!-- 电脑型号 -->
     <view class="form-section">
-      <view class="section-title">💻 电脑型号</view>
+      <view class="section-title"><icon name="computer" size="28" style="margin-right:8rpx" />电脑型号</view>
       <input
         class="form-input"
         placeholder="如：联想 ThinkPad X1 Carbon"
@@ -82,7 +82,7 @@
 
     <!-- 联系方式 -->
     <view class="form-section">
-      <view class="section-title">📞 联系方式</view>
+      <view class="section-title"><icon name="phone" size="28" style="margin-right:8rpx" />联系方式</view>
       <input
         class="form-input"
         placeholder="手机号 / 微信号，方便队员联系你"
@@ -94,7 +94,7 @@
 
     <!-- 期望时间 -->
     <view class="form-section">
-      <view class="section-title">⏰ 期望处理时间（可选）</view>
+      <view class="section-title"><icon name="clock" size="28" style="margin-right:8rpx" />期望处理时间（可选）</view>
       <picker mode="date" value="{{expectTime}}" start="{{expectTime}}" bindchange="onTimeSelect">
         <view class="form-input picker-input">
           {{expectTime || '选择你方便的时间'}}

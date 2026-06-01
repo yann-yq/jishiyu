@@ -11,13 +11,12 @@
           <view class="logo-subtitle">志愿者服务队</view>
         </view>
         <view class="college-name">西南大学 计算机与信息科学学院 软件学院</view>
-        <view class="hero-desc">你的电脑问题，我们来解决</view>
       </view>
     </view>
 
     <!-- ========== Step 1: 微信授权 ========== -->
     <view class="form-section" wx:if="{{step === 'auth'}}">
-      <view class="section-title">授权信息</view>
+     
       <view class="section-subtitle">获取你的微信头像和昵称</view>
 
       <!-- 头像选择 -->
@@ -25,7 +24,7 @@
         <view class="avatar-box">
           <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
             <image wx:if="{{avatarUrl}}" class="avatar-preview" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"></image>
-            <text wx:else class="avatar-placeholder">📷</text>
+            <icon wx:else name="camera" size="48" color="#BDC3C7" />
           </button>
         </view>
         <view class="avatar-hint" wx:if="{{!avatarUrl}}">点击选择头像</view>
@@ -34,9 +33,9 @@
       <!-- 昵称输入 -->
       <view class="input-group">
         <text class="input-label">昵称</text>
-        <input 
-          class="form-input nick-input" 
-          type="nickname" 
+        <input
+          class="form-input nick-input"
+          type="nickname"
           placeholder="请输入你的昵称"
           value="{{nickName}}"
           bind:input="onNickNameInput"
@@ -55,12 +54,12 @@
 
       <view class="role-card student-card" data-role="student" bind:tap="selectRole">
         <view class="role-card-inner">
-          <view class="role-icon-area"><text class="role-icon-emoji">🎓</text></view>
+          <view class="role-icon-area"><icon name="user" size="44" color="#4A90B8" /></view>
           <view class="role-info">
             <view class="role-name">我是学生</view>
             <view class="role-desc">提交电脑故障报修，查看维修进度</view>
           </view>
-          <view class="arrow-right"></view>
+          <icon name="chevron-right" size="28" color="#C0C8D0" />
         </view>
         <view class="role-tags">
           <text class="tag">提交报修</text>
@@ -71,12 +70,12 @@
 
       <view class="role-card member-card" data-role="member" bind:tap="selectRole">
         <view class="role-card-inner">
-          <view class="role-icon-area"><text class="role-icon-emoji">🔧</text></view>
+          <view class="role-icon-area"><icon name="settings" size="44" color="#27AE60" /></view>
           <view class="role-info">
             <view class="role-name">我是队员</view>
             <view class="role-desc">查看工单大厅，接单处理电脑问题</view>
           </view>
-          <view class="arrow-right"></view>
+          <icon name="chevron-right" size="28" color="#C0C8D0" />
         </view>
         <view class="role-tags">
           <text class="tag">工单大厅</text>
@@ -87,12 +86,12 @@
 
       <view class="role-card advisor-card" data-role="advisor" bind:tap="selectRole">
         <view class="role-card-inner">
-          <view class="role-icon-area"><text class="role-icon-emoji">👨‍💼</text></view>
+          <view class="role-icon-area"><icon name="user" size="44" color="#F39C12" /></view>
           <view class="role-info">
             <view class="role-name">我是顾问</view>
             <view class="role-desc">审核工单、管理队员、数据统筹</view>
           </view>
-          <view class="arrow-right"></view>
+          <icon name="chevron-right" size="28" color="#C0C8D0" />
         </view>
         <view class="role-tags">
           <text class="tag">审核工单</text>

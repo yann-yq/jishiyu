@@ -1,25 +1,29 @@
+/* ========== 工单卡片 v2 ========== */
 .order-card {
   display: flex;
   background: var(--bg-white);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   margin-bottom: 20rpx;
   overflow: hidden;
-  box-shadow: var(--shadow-light);
   transition: transform 0.15s;
+  position: relative;
+  animation: fadeInUp 0.4s ease-out both;
 }
 
 .order-card:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
+/* 左侧状态色条 — 更宽更醒目 */
 .status-bar {
-  width: 8rpx;
+  width: 6rpx;
   flex-shrink: 0;
 }
 
+/* 右侧内容 */
 .card-body {
   flex: 1;
-  padding: 24rpx;
+  padding: 24rpx 24rpx 20rpx;
 }
 
 .card-header {
@@ -30,22 +34,23 @@
 }
 
 .problem-type-tag {
-  font-size: 24rpx;
-  color: var(--primary);
-  background: var(--bg-card);
+  font-size: var(--text-sm);
+  color: var(--primary-dark);
+  background: var(--primary-soft);
   padding: 6rpx 16rpx;
-  border-radius: 20rpx;
-}
-
-.status-badge {
-  font-size: 22rpx;
-  padding: 6rpx 16rpx;
-  border-radius: 20rpx;
+  border-radius: var(--radius-full);
   font-weight: 500;
 }
 
+.status-badge {
+  font-size: var(--text-sm);
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
 .card-title {
-  font-size: 28rpx;
+  font-size: var(--text-md);
   color: var(--text-primary);
   line-height: 1.5;
   margin-bottom: 14rpx;
@@ -53,6 +58,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  font-weight: 500;
 }
 
 .card-meta {
@@ -63,11 +69,15 @@
 }
 
 .meta-item {
-  font-size: 24rpx;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
   gap: 6rpx;
+}
+
+.meta-icon {
+  font-size: 22rpx;
 }
 
 .card-footer {
@@ -77,7 +87,7 @@
 }
 
 .create-time {
-  font-size: 22rpx;
+  font-size: var(--text-xs);
   color: var(--text-hint);
 }
 
@@ -86,11 +96,18 @@
   gap: 12rpx;
 }
 
+/* 操作按钮 */
 .action-btn {
   padding: 10rpx 24rpx;
-  font-size: 24rpx;
-  border-radius: 24rpx;
-  font-weight: 500;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.action-btn:active {
+  opacity: 0.85;
+  transform: scale(0.95);
 }
 
 .accept-btn {
@@ -99,7 +116,7 @@
 }
 
 .cancel-btn {
-  background: var(--text-white);
+  background: var(--bg-white);
   color: var(--red);
   border: 2rpx solid var(--red);
 }
@@ -114,10 +131,12 @@
   color: var(--text-white);
 }
 
+/* 队员信息 */
 .member-info {
   margin-top: 14rpx;
   padding-top: 14rpx;
   border-top: 1rpx solid var(--border-divider);
-  font-size: 24rpx;
+  font-size: var(--text-sm);
   color: var(--primary);
+  font-weight: 500;
 }

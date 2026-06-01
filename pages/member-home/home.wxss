@@ -1,19 +1,20 @@
-/* ========== 队员首页 ========== */
+/* ========== 队员首页 v3 ========== */
 .member-home {
   min-height: 100vh;
   padding-bottom: 40rpx;
 }
 
+/* ========== Hero 区域 ========== */
 .hero-section {
   position: relative;
-  padding-bottom: 48rpx;
+  padding-bottom: 40rpx;
 }
 
 .hero-bg {
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 280rpx;
-  background: linear-gradient(160deg, var(--green) 0%, var(--green-light) 100%);
+  height: 420rpx;
+  background: linear-gradient(160deg, #1EA86C 0%, var(--green) 40%, var(--green-light) 100%);
   border-radius: 0 0 48rpx 48rpx;
 }
 
@@ -24,180 +25,157 @@
 }
 
 .greeting {
-  font-size: 36rpx;
+  font-size: var(--text-2xl);
   font-weight: 700;
   color: var(--text-white);
-  margin-bottom: 6rpx;
+  margin-bottom: 4rpx;
 }
 
 .role-tip {
-  font-size: 22rpx;
-  color: rgba(255,255,255,0.75);
+  font-size: var(--text-sm);
+  color: rgba(255,255,255,0.7);
 }
 
 .switch-btn {
   padding: 10rpx 24rpx;
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.18);
   color: var(--text-white);
-  font-size: 24rpx;
-  border-radius: 24rpx;
-  margin-right: 170rpx;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
 }
 
-/* 待接单横幅 */
-.pending-banner {
-  margin: -28rpx 24rpx 0;
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
-  border-radius: 18rpx;
-  padding: 28rpx;
+/* Hero 内统计 */
+.hero-stats {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 6rpx 24rpx rgba(230, 126, 34, 0.15);
+  margin-top: 40rpx;
+  padding: 28rpx 20rpx;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  border-radius: var(--radius-lg);
+  border: 1rpx solid rgba(255,255,255,0.12);
 }
 
-.pending-content {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-}
-
-.pending-icon-dot {
-  width: 44rpx;
-  height: 44rpx;
-  border-radius: 50%;
-  background: var(--orange-dark);
-  flex-shrink: 0;
-  box-shadow: 0 2rpx 8rpx rgba(230, 126, 34, 0.3);
-}
-
-.pending-info { display: flex; align-items: baseline; gap: 8rpx; }
-
-.pending-num {
-  font-size: 48rpx;
-  font-weight: 800;
-  color: var(--orange-dark);
-  line-height: 1;
-}
-
-.pending-label {
-  font-size: 26rpx;
-  color: #A04000;
-}
-
-.pending-action {
-  font-size: 26rpx;
-  color: var(--orange-dark);
-  font-weight: 600;
-  flex-shrink: 0;
-}
-
-/* 统计卡片 */
-.stats-row {
-  display: flex;
-  gap: 16rpx;
-  padding: 28rpx 24rpx 0;
-}
-
-/* 快捷入口 */
-.quick-actions {
-  padding: 24rpx 24rpx 0;
-}
-
-.quick-action-btn {
-  display: flex;
-  align-items: center;
-  background: var(--bg-white);
-  border-radius: 18rpx;
-  padding: 30rpx 24rpx;
-  margin-bottom: 16rpx;
-  gap: 20rpx;
-  box-shadow: 0 2rpx 14rpx rgba(91, 155, 213, 0.06);
-  position: relative;
-  transition: all 0.15s;
-}
-
-.quick-action-btn:active {
-  transform: scale(0.98);
-  background: #F8FAFB;
-}
-
-.qa-icon-dot {
-  width: 44rpx;
-  height: 44rpx;
-  border-radius: 50%;
-  flex-shrink: 0;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
-}
-
-.hall-dot { background: var(--primary); }
-.task-dot { background: var(--accent-green); }
-
-.qa-info { flex: 1; }
-
-.qa-title {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: var(--text-primary);
-  display: block;
-  margin-bottom: 4rpx;
-}
-
-.qa-desc {
-  font-size: 24rpx;
-  color: var(--text-secondary);
-}
-
-.qa-badge {
-  min-width: 44rpx;
-  height: 44rpx;
-  background: var(--red);
-  color: var(--text-white);
-  border-radius: 22rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24rpx;
-  font-weight: 700;
-  padding: 0 12rpx;
-}
-
-/* ========== 底部导航 ========== */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: calc(100rpx + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--bg-white);
-  display: flex;
-  border-top: 1rpx solid var(--border-hr);
-  z-index: 100;
-}
-
-.bn-item {
+.hero-stat-item {
   flex: 1;
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 4rpx;
 }
 
-.bn-icon {
-  font-size: 40rpx;
-  line-height: 1;
+.hs-num {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.1;
 }
 
-.bn-text {
-  font-size: 22rpx;
-  color: var(--text-hint);
+.hs-label {
+  font-size: var(--text-sm);
+  color: rgba(255,255,255,0.75);
 }
 
-.bn-item.active .bn-text {
-  color: var(--green);
+.hero-stat-divider {
+  width: 2rpx;
+  height: 48rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 1rpx;
+  flex-shrink: 0;
+}
+
+/* ========== 统计卡片 ========== */
+.stats-row {
+  display: flex;
+  gap: 14rpx;
+  padding: 24rpx 24rpx 0;
+}
+
+/* ========== 快捷入口 ========== */
+.quick-actions {
+  padding: 24rpx 24rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.quick-action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 28rpx 24rpx;
+  transition: transform 0.15s;
+}
+
+.quick-action-card:active {
+  transform: scale(0.98);
+  background: var(--bg-card);
+}
+
+.qac-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+}
+
+.qac-icon {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hall-icon { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+.task-icon { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+
+.qac-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.qac-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.qac-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.qac-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+.qac-badge {
+  font-size: var(--text-xs);
+  background: #FFF7ED;
+  color: var(--orange-dark);
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.qac-processing {
+  font-size: var(--text-xs);
+  background: #FFF3E0;
+  color: #E67E22;
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
   font-weight: 600;
 }

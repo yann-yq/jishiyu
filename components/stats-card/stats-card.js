@@ -10,7 +10,7 @@ Component({
     },
     icon: {
       type: String,
-      value: '📊'
+      value: 'chart'
     },
     color: {
       type: String,

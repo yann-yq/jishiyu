@@ -5,7 +5,7 @@
 
     <!-- 服务公告 -->
     <view class="section-block" wx:if="{{announcements.length > 0}}">
-      <view class="block-title">📢 服务公告</view>
+      <view class="block-title"><icon name="bell" size="28" /> 服务公告</view>
       <view class="announce-card" wx:for="{{announcements}}" wx:key="id">
         <view class="announce-header">
           <text class="announce-title">{{item.title}}</text>
@@ -18,7 +18,7 @@
 
     <!-- 常见问题 -->
     <view class="section-block">
-      <view class="block-title">💡 常见问题</view>
+      <view class="block-title"><icon name="info" size="28" /> 常见问题</view>
 
       <view
         class="faq-item {{activePanel === item.id ? 'active' : ''}}"
@@ -30,7 +30,7 @@
         <view class="faq-question">
           <text class="faq-q-icon">Q</text>
           <text class="faq-q-text">{{item.q}}</text>
-          <text class="faq-arrow">{{activePanel === item.id ? '▼' : '▶'}}</text>
+          <icon name="{{activePanel === item.id ? 'chevron-up' : 'chevron-down'}}" size="20" color="#9CA3AF" />
         </view>
         <view class="faq-answer" wx:if="{{activePanel === item.id}}">
           <text class="faq-a-icon">A</text>

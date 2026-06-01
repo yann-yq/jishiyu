@@ -1,3 +1,4 @@
+/* ========== 启动页 v2 ========== */
 .splash-page {
   position: relative;
   height: 100vh;
@@ -17,12 +18,43 @@
   background: var(--gradient-hero);
 }
 
+/* ========== 雨滴装饰 ========== */
+.rain-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rain-drop {
+  position: absolute;
+  width: 4rpx;
+  height: 22rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2rpx;
+}
+
+/* 8 颗静态雨滴，散布在 logo 周围 */
+.r1 { top: 14%; left: 12%; }
+.r2 { top: 22%; left: 82%; opacity: 0.15; }
+.r3 { top: 38%; left: 8%;  opacity: 0.12; height: 16rpx; }
+.r4 { top: 42%; left: 88%; opacity: 0.18; }
+.r5 { top: 58%; left: 15%; opacity: 0.14; height: 18rpx; }
+.r6 { top: 64%; left: 80%; opacity: 0.16; }
+.r7 { top: 76%; left: 22%; opacity: 0.12; height: 14rpx; }
+.r8 { top: 80%; left: 72%; opacity: 0.10; height: 12rpx; }
+
+/* ========== 主内容 ========== */
 .splash-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-top: 80rpx;
   transition: transform 0.4s ease-out, opacity 0.4s ease-out;
 }
 
@@ -34,7 +66,7 @@
 /* 上滑指示器 */
 .swipe-indicator {
   position: absolute;
-  bottom: 160rpx;
+  bottom: 180rpx;
   left: 0;
   right: 0;
   display: flex;
@@ -51,67 +83,58 @@
 .swipe-icon {
   width: 40rpx;
   height: 40rpx;
-  border-right: 4rpx solid rgba(255, 255, 255, 0.9);
-  border-bottom: 4rpx solid rgba(255, 255, 255, 0.9);
+  border-right: 3rpx solid rgba(255, 255, 255, 0.9);
+  border-bottom: 3rpx solid rgba(255, 255, 255, 0.9);
   transform: rotate(45deg);
   animation: bounce-up 1.8s ease-in-out infinite;
 }
 
 @keyframes bounce-up {
-  0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.6; }
+  0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.5; }
   50% { transform: rotate(45deg) translateY(-20rpx); opacity: 1; }
 }
 
 .swipe-text {
-  font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.8);
-  margin-top: 16rpx;
+  font-size: var(--text-base);
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 20rpx;
   letter-spacing: 4rpx;
 }
 
 .splash-logo {
-  width: 200rpx;
-  height: 200rpx;
+  width: 180rpx;
+  height: 180rpx;
   border-radius: 50%;
   background: transparent;
   padding: 0;
   box-sizing: border-box;
   box-shadow: none;
-  margin-bottom: 48rpx;
+  margin-bottom: 40rpx;
 }
 
 .splash-title {
   font-size: 56rpx;
   font-weight: 800;
   color: var(--text-white);
-  letter-spacing: 8rpx;
-  text-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  letter-spacing: 6rpx;
 }
 
 .splash-subtitle {
-  font-size: 34rpx;
+  font-size: 32rpx;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.9);
-  letter-spacing: 6rpx;
-  margin-top: 12rpx;
-}
-
-.splash-desc {
-  font-size: 28rpx;
-  color: rgba(255, 255, 255, 0.8);
-  margin-top: 36rpx;
-  font-weight: 300;
-  letter-spacing: 2rpx;
+  letter-spacing: 5rpx;
+  margin-top: 10rpx;
 }
 
 .splash-footer {
   position: absolute;
-  bottom: 80rpx;
+  bottom: 64rpx;
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 18rpx;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.55);
   letter-spacing: 2rpx;
   z-index: 1;
 }

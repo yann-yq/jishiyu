@@ -1,0 +1,3 @@
+<view class="icon-wrap icon-class" style="width: {{size}}rpx; height: {{size}}rpx; {{color ? 'color:' + color : ''}}">
+  <text class="icon-emoji" style="font-size: {{size}}rpx">{{emoji}}</text>
+</view>

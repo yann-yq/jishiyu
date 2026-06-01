@@ -1,65 +1,91 @@
 <scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom) - 100rpx)">
   <view class="student-home">
 
-    <view class="hero-section">
-      <view class="hero-bg"></view>
-      <page-header transparent role="student" />
-      <view class="hero-content">
-        <view class="flex-between">
-          <view>
-            <view class="greeting">你好，{{user.name}}</view>
-            <view class="college-tag">西南大学</view>
-          </view>
-          <view class="switch-btn" bind:tap="switchRole">切换身份</view>
-        </view>
-        <view class="stats-row">
-          <view class="mini-stat blue-stat">
-            <text class="mini-num">{{waitCount}}</text>
-            <text class="mini-label">进行中</text>
-          </view>
-          <view class="mini-stat white-stat">
-            <text class="mini-num">{{todayCount}}</text>
-            <text class="mini-label">今日新增</text>
+    <!-- 骨架屏加载态 -->
+    <block wx:if="{{loading}}">
+      <view class="hero-section">
+        <view class="hero-bg"></view>
+        <view class="hero-content" style="padding-top:100rpx">
+          <view class="skeleton" style="width:200rpx;height:36rpx;border-radius:6rpx;background:rgba(255,255,255,0.3)"></view>
+          <view class="skeleton" style="width:120rpx;height:22rpx;border-radius:6rpx;margin-top:12rpx;background:rgba(255,255,255,0.2)"></view>
+          <view class="flex" style="margin-top:32rpx;gap:16rpx">
+            <view class="skeleton" style="flex:1;height:100rpx;border-radius:16rpx;background:rgba(255,255,255,0.2)"></view>
+            <view class="skeleton" style="flex:1;height:100rpx;border-radius:16rpx;background:rgba(255,255,255,0.15)"></view>
           </view>
         </view>
       </view>
-    </view>
-
-    <view class="quick-section">
-      <view class="quick-submit-box" bind:tap="goSubmit">
-        <view class="quick-icon-area"><text class="quick-icon-text">报修</text></view>
-        <view class="quick-text">
-          <view class="quick-title">快速报修</view>
-          <view class="quick-desc">电脑有问题？一键提交维修工单</view>
-        </view>
-        <view class="arrow-right"></view>
-      </view>
-      <view class="template-section">
-        <view class="template-title">常见问题快速报修</view>
-        <view class="template-grid">
-          <view class="template-item" data-type="system" data-desc="电脑频繁蓝屏，无法正常使用" bind:tap="goSubmit"><text class="template-dot blue-dot"></text><text class="template-label">电脑蓝屏</text></view>
-          <view class="template-item" data-type="network" data-desc="校园网连接失败或频繁掉线" bind:tap="goSubmit"><text class="template-dot green-dot"></text><text class="template-label">连不上WiFi</text></view>
-          <view class="template-item" data-type="software" data-desc="Office/软件安装激活问题" bind:tap="goSubmit"><text class="template-dot orange-dot"></text><text class="template-label">软件安装</text></view>
-          <view class="template-item" data-type="system" data-desc="开机或运行速度很慢" bind:tap="goSubmit"><text class="template-dot red-dot"></text><text class="template-label">电脑卡顿</text></view>
+      <view style="padding:24rpx">
+        <view class="skeleton-card">
+          <view class="skeleton skeleton-line w-60"></view>
+          <view class="skeleton skeleton-line w-80"></view>
+          <view class="skeleton skeleton-line w-40"></view>
         </view>
       </view>
-    </view>
+    </block>
 
-    <view class="notice-section" wx:if="{{announcements.length > 0}}">
-      <view class="notice-header flex-between" bind:tap="goFAQ">
-        <view class="section-label">服务公告</view>
-        <view class="more-link">查看全部 <view class="arrow-right"></view></view>
+    <!-- 实际内容 -->
+    <block wx:else>
+      <view class="hero-section">
+        <view class="hero-bg"></view>
+        <page-header transparent role="student" />
+        <view class="hero-content">
+          <view class="flex-between">
+            <view>
+              <view class="greeting">你好，{{user.name}}</view>
+              <view class="college-tag">西南大学</view>
+            </view>
+            <view class="switch-btn" bind:tap="switchRole">切换身份</view>
+          </view>
+          <view class="stats-row">
+            <view class="mini-stat blue-stat">
+              <text class="mini-num">{{waitCount}}</text>
+              <text class="mini-label">进行中</text>
+            </view>
+            <view class="mini-stat white-stat">
+              <text class="mini-num">{{todayCount}}</text>
+              <text class="mini-label">今日新增</text>
+            </view>
+          </view>
+        </view>
       </view>
-      <view class="notice-card" wx:for="{{announcements}}" wx:key="id">
-        <view class="notice-title">{{item.title}}</view>
-        <view class="notice-time">{{item.time}}</view>
-      </view>
-    </view>
 
-    <view class="faq-entry" bind:tap="goFAQ">
-      <text class="faq-text">常见问题 & 自助指南</text>
-      <view class="arrow-right"></view>
-    </view>
+      <view class="quick-section">
+        <view class="quick-submit-box" bind:tap="goSubmit">
+          <view class="quick-icon-area"><icon name="edit" size="32" color="#4A90B8" /></view>
+          <view class="quick-text">
+            <view class="quick-title">快速报修</view>
+            <view class="quick-desc">电脑有问题？一键提交维修工单</view>
+          </view>
+          <icon name="chevron-right" size="28" color="#BDC3C7" />
+        </view>
+        <view class="template-section">
+          <view class="template-title">常见问题快速报修</view>
+          <view class="template-grid">
+            <view class="template-item" data-type="system" data-desc="电脑频繁蓝屏，无法正常使用" bind:tap="goSubmit"><view class="template-dot blue-dot"></view><text class="template-label">电脑蓝屏</text></view>
+            <view class="template-item" data-type="network" data-desc="校园网连接失败或频繁掉线" bind:tap="goSubmit"><view class="template-dot green-dot"></view><text class="template-label">连不上WiFi</text></view>
+            <view class="template-item" data-type="software" data-desc="Office/软件安装激活问题" bind:tap="goSubmit"><view class="template-dot orange-dot"></view><text class="template-label">软件安装</text></view>
+            <view class="template-item" data-type="system" data-desc="开机或运行速度很慢" bind:tap="goSubmit"><view class="template-dot red-dot"></view><text class="template-label">电脑卡顿</text></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="notice-section" wx:if="{{announcements.length > 0}}">
+        <view class="notice-header flex-between" bind:tap="goFAQ">
+          <view class="section-label">服务公告</view>
+          <view class="more-link">查看全部 <icon name="chevron-right" size="20" /></view>
+        </view>
+        <view class="notice-card" wx:for="{{announcements}}" wx:key="id">
+          <view class="notice-title">{{item.title}}</view>
+          <view class="notice-time">{{item.time}}</view>
+        </view>
+      </view>
+
+      <view class="faq-entry" bind:tap="goFAQ">
+        <icon name="info" size="28" color="#4A90B8" />
+        <text class="faq-text">常见问题 & 自助指南</text>
+        <icon name="chevron-right" size="24" />
+      </view>
+    </block>
 
   </view>
 </scroll-view>
@@ -67,11 +93,15 @@
 <!-- 底部导航 -->
 <view class="bottom-nav">
   <view class="bn-item active">
-    <text class="bn-icon">🏠</text>
+    <icon name="home" size="40" />
     <text class="bn-text">首页</text>
   </view>
+  <view class="bn-item" bind:tap="goOrders">
+    <icon name="list" size="40" />
+    <text class="bn-text">工单</text>
+  </view>
   <view class="bn-item" bind:tap="goProfile">
-    <text class="bn-icon">👤</text>
+    <icon name="user" size="40" />
     <text class="bn-text">我的</text>
   </view>
 </view>

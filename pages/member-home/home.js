@@ -5,15 +5,13 @@ Page({
   data: {
     user: null,
     stats: { totalOrders: 0, processingOrders: 0, completedOrders: 0 },
-    pendingCount: 0
+    pendingCount: 0,
+    loading: true
   },
 
   onLoad() { this.loadData() },
 
   onShow() {
-    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-      this.getTabBar().updateTabs()
-    }
     this.loadData()
   },
 
@@ -30,7 +28,8 @@ Page({
         processingOrders: orders.filter(o => o.status === 'processing').length,
         completedOrders: orders.filter(o => o.status === 'completed' || o.status === 'reviewed').length
       },
-      pendingCount
+      pendingCount,
+      loading: false
     })
   },
 

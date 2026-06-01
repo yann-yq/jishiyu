@@ -17,7 +17,7 @@
           wx:key="key"
           data-type="{{item.key}}"
           bind:tap="filterType"
-        >{{item.icon}} {{item.label}}</view>
+        ><icon name="{{item.icon}}" size="22" /> {{item.label}}</view>
       </scroll-view>
     </view>
 
@@ -27,6 +27,7 @@
         <order-card
           wx:for="{{orders}}"
           wx:key="id"
+          index="{{index}}"
           order="{{item}}"
           role="member"
           showActions="{{true}}"
@@ -39,7 +40,7 @@
 
       <empty-state
         wx:else
-        icon="🎉"
+        icon="award"
         title="暂无可接工单"
         desc="当前没有待处理的工单，休息一下吧~"
       />

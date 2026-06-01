@@ -1,5 +1,5 @@
 {
-  "usingComponents": {},
+  "usingComponents": {"icon":"/components/icon/icon"},
   "navigationBarTitleText": "服务评价",
   "navigationStyle": "custom"
 }

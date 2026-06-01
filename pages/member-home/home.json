@@ -1,7 +1,8 @@
 {
   "usingComponents": {
     "stats-card": "/components/stats-card/stats-card",
-    "page-header": "/components/page-header/page-header"
+    "page-header": "/components/page-header/page-header",
+    "icon": "/components/icon/icon"
   },
   "navigationStyle": "custom"
 }

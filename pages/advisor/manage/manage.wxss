@@ -1,3 +1,4 @@
+/* ========== 工单管理 v2 ========== */
 .manage-page { padding-bottom: 20rpx; }
 
 /* 搜索栏 */
@@ -10,7 +11,7 @@
   display: flex;
   align-items: center;
   background: var(--bg-tag);
-  border-radius: 36rpx;
+  border-radius: var(--radius-full);
   padding: 0 20rpx;
   height: 72rpx;
 }
@@ -19,13 +20,13 @@
 
 .search-input {
   flex: 1;
-  font-size: 26rpx;
+  font-size: var(--text-base);
   color: var(--text-primary);
 }
 
 .search-clear {
-  font-size: 24rpx;
-  color: var(--blue-accent);
+  font-size: var(--text-sm);
+  color: var(--primary);
   margin-left: 12rpx;
 }
 
@@ -40,12 +41,12 @@
 }
 
 .history-title {
-  font-size: 24rpx;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
 }
 
 .history-clear {
-  font-size: 22rpx;
+  font-size: var(--text-xs);
   color: var(--red);
 }
 
@@ -56,11 +57,11 @@
 }
 
 .history-tag {
-  padding: 8rpx 20rpx;
-  font-size: 22rpx;
-  color: var(--blue-accent);
-  background: #E3F2FD;
-  border-radius: 20rpx;
+  padding: 8rpx 18rpx;
+  font-size: var(--text-xs);
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border-radius: var(--radius-full);
 }
 
 /* 标签 */
@@ -76,19 +77,21 @@
 
 .tab-item {
   display: inline-flex;
-  padding: 10rpx 28rpx;
-  font-size: 26rpx;
+  padding: 10rpx 24rpx;
+  font-size: var(--text-base);
   color: var(--text-secondary);
   background: var(--bg-tag);
-  border-radius: 32rpx;
-  margin-right: 16rpx;
+  border-radius: var(--radius-full);
+  margin-right: 14rpx;
   flex-shrink: 0;
+  font-weight: 500;
+  transition: all 0.2s;
 }
 
 .tab-item.active {
-  background: var(--blue-accent);
+  background: var(--primary);
   color: var(--text-white);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* 工单项 */
@@ -104,10 +107,10 @@
 
 .manage-order-item {
   background: var(--bg-white);
-  border-radius: 16rpx;
+  border-radius: var(--radius-lg);
   padding: 24rpx;
   margin-bottom: 16rpx;
-  box-shadow: 0 2rpx 12rpx rgba(91, 155, 213, 0.06);
+  animation: fadeInUp 0.4s ease-out both;
 }
 
 .moi-header {
@@ -118,12 +121,12 @@
 }
 
 .moi-time {
-  font-size: 22rpx;
-  color: var(--gray-light);
+  font-size: var(--text-xs);
+  color: var(--text-hint);
 }
 
 .moi-desc {
-  font-size: 28rpx;
+  font-size: var(--text-md);
   color: var(--text-primary);
   line-height: 1.5;
   margin-bottom: 12rpx;
@@ -136,14 +139,14 @@
 .moi-meta {
   display: flex;
   gap: 24rpx;
-  font-size: 24rpx;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   margin-bottom: 16rpx;
 }
 
 .moi-actions {
   display: flex;
-  gap: 16rpx;
+  gap: 14rpx;
   padding-top: 16rpx;
   border-top: 1rpx solid var(--border-divider);
 }
@@ -152,14 +155,17 @@
   flex: 1;
   text-align: center;
   padding: 14rpx 0;
-  font-size: 24rpx;
-  border-radius: 24rpx;
-  font-weight: 500;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  transition: opacity 0.15s;
 }
 
-.approve-btn { background: #E8F5E9; color: var(--green); }
-.assign-btn { background: #E3F2FD; color: var(--blue-tag); }
-.reject-btn { background: #FFEBEE; color: var(--red); }
+.moi-btn:active { opacity: 0.8; }
+
+.approve-btn { background: var(--green-light); color: #065F46; }
+.assign-btn { background: var(--primary-soft); color: var(--primary-dark); }
+.reject-btn { background: var(--red-light); color: var(--red); }
 
 /* 分配弹窗 */
 .modal-overlay {
@@ -175,13 +181,13 @@
 .modal-content {
   width: 100%;
   background: var(--bg-white);
-  border-radius: 28rpx 28rpx 0 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   padding: 32rpx 24rpx;
   padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
 }
 
 .modal-title {
-  font-size: 32rpx;
+  font-size: var(--text-xl);
   font-weight: 700;
   color: var(--text-primary);
   text-align: center;
@@ -199,13 +205,13 @@
 }
 
 .mo-name {
-  font-size: 28rpx;
+  font-size: var(--text-md);
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .mo-stats {
-  font-size: 24rpx;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
 }
 
@@ -213,8 +219,8 @@
   text-align: center;
   margin-top: 24rpx;
   padding: 18rpx;
-  font-size: 28rpx;
+  font-size: var(--text-md);
   color: var(--text-secondary);
   background: var(--bg-tag);
-  border-radius: 24rpx;
+  border-radius: var(--radius-full);
 }

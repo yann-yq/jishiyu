@@ -6,7 +6,7 @@
     <!-- 搜索栏 -->
     <view class="search-bar">
       <view class="search-box">
-        <text class="search-icon">🔍</text>
+        <icon name="search" size="28" />
         <input
           class="search-input"
           placeholder="搜索学生姓名/问题类型..."
@@ -56,6 +56,7 @@
       <block wx:if="{{orders.length > 0}}">
         <view
           class="manage-order-item"
+          style="animation-delay: {{index * 0.06}}s"
           wx:for="{{orders}}"
           wx:key="id"
           data-id="{{item.id}}"
@@ -67,8 +68,8 @@
           </view>
           <view class="moi-desc">{{item.description}}</view>
           <view class="moi-meta">
-            <text>👤 {{item.studentName}}</text>
-            <text wx:if="{{item.memberName}}">🔧 {{item.memberName}}</text>
+            <view class="flex-row" style="gap:6rpx"><icon name="user" size="22" /><text>{{item.studentName}}</text></view>
+            <view class="flex-row" style="gap:6rpx" wx:if="{{item.memberName}}"><icon name="wrench" size="22" /><text>{{item.memberName}}</text></view>
           </view>
 
           <!-- 顾问操作栏 -->
@@ -82,7 +83,7 @@
 
       <empty-state
         wx:else
-        icon="📭"
+        icon="file"
         title="暂无工单"
         desc="此状态下暂无工单"
       />

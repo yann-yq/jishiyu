@@ -1,3 +1,4 @@
+/* ========== 我的工单 v2 ========== */
 .orders-page {
   padding-top: 4rpx;
 }
@@ -18,23 +19,25 @@
 .tab-item {
   display: inline-flex;
   align-items: center;
-  padding: 12rpx 28rpx;
-  font-size: 26rpx;
+  padding: 12rpx 24rpx;
+  font-size: var(--text-base);
   color: var(--text-secondary);
   background: var(--bg-tag);
-  border-radius: 40rpx;
-  margin-right: 16rpx;
+  border-radius: var(--radius-full);
+  margin-right: 14rpx;
   flex-shrink: 0;
+  font-weight: 500;
+  transition: all 0.2s;
 }
 
 .tab-item.active {
-  background: var(--blue-accent);
+  background: var(--primary);
   color: var(--text-white);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .order-list {
-  padding: 20rpx 24rpx;
+  padding: 16rpx 24rpx;
 }
 
 .order-list.is-empty {

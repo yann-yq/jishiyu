@@ -37,26 +37,26 @@
     <!-- 功能入口 -->
     <view class="action-section">
       <view class="action-item" bind:tap="goTickets" wx:if="{{roleLabel !== '顾问'}}">
-        <text class="action-icon">📋</text>
+        <icon name="list" size="36" />
         <text class="action-text">我的工单</text>
-        <view class="arrow-right"></view>
+        <icon name="chevron-right" size="24" />
       </view>
       <view class="action-item" bind:tap="goFeedback">
-        <text class="action-icon">💬</text>
+        <icon name="chat" size="36" />
         <text class="action-text">意见反馈</text>
-        <view class="arrow-right"></view>
+        <icon name="chevron-right" size="24" />
       </view>
       <view class="action-item" bind:tap="showAbout">
-        <text class="action-icon">ℹ️</text>
+        <icon name="info" size="36" />
         <text class="action-text">关于我们</text>
-        <view class="arrow-right"></view>
+        <icon name="chevron-right" size="24" />
       </view>
     </view>
 
     <!-- 切换身份 -->
     <view class="switch-section">
       <view class="switch-card" bind:tap="switchRole">
-        <text class="switch-icon">🔄</text>
+        <icon name="swap" size="26" />
         <text class="switch-text">切换身份</text>
       </view>
     </view>
@@ -85,11 +85,15 @@
 <!-- 底部导航 -->
 <view class="bottom-nav">
   <view class="bn-item" bind:tap="goHome">
-    <text class="bn-icon">🏠</text>
+    <icon name="home" size="40" />
     <text class="bn-text">首页</text>
   </view>
+  <view class="bn-item" bind:tap="goTickets" wx:if="{{roleLabel !== '顾问'}}">
+    <icon name="list" size="40" />
+    <text class="bn-text">工单</text>
+  </view>
   <view class="bn-item active">
-    <text class="bn-icon">👤</text>
+    <icon name="user" size="40" />
     <text class="bn-text">我的</text>
   </view>
 </view>

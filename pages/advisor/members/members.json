@@ -1,6 +1,7 @@
 {
   "usingComponents": {
-    "page-header": "/components/page-header/page-header"
+    "page-header": "/components/page-header/page-header",
+    "icon": "/components/icon/icon"
   },
   "navigationBarTitleText": "队员管理",
   "navigationStyle": "custom"

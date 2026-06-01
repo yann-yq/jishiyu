@@ -1,4 +1,4 @@
-/* ========== 提交报修页 ========== */
+/* ========== 提交报修页 v2 ========== */
 .submit-page {
   padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
 }
@@ -6,59 +6,55 @@
 .form-section {
   background: var(--bg-white);
   margin: 16rpx 24rpx;
-  border-radius: 16rpx;
-  padding: 24rpx;
-  box-shadow: 0 2rpx 12rpx rgba(91, 155, 213, 0.04);
+  border-radius: var(--radius-lg);
+  padding: 28rpx;
 }
 
 .section-title {
-  font-size: 28rpx;
+  font-size: var(--text-lg);
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 18rpx;
+  margin-bottom: 20rpx;
 }
 
 /* 问题类型网格 */
 .type-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 16rpx;
+  gap: 14rpx;
 }
 
 .type-item {
-  width: calc(33.33% - 12rpx);
+  width: calc(33.33% - 10rpx);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 22rpx 8rpx;
+  padding: 24rpx 8rpx;
   background: var(--bg-tag);
-  border-radius: 14rpx;
+  border-radius: var(--radius-md);
   border: 2rpx solid transparent;
   transition: all 0.2s;
   box-sizing: border-box;
 }
 
 .type-item.active {
-  background: #E3F2FD;
-  border-color: var(--blue-accent);
+  background: var(--primary-soft);
+  border-color: var(--primary);
 }
 
-.type-icon {
-  font-size: 36rpx;
-  margin-bottom: 8rpx;
-}
+/* .type-icon replaced by <icon> component */
 
 .type-label {
-  font-size: 24rpx;
+  font-size: var(--text-sm);
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* 类型引导描述 */
 .type-guide {
   margin-top: 16rpx;
   background: var(--bg-card);
-  border-radius: 12rpx;
+  border-radius: var(--radius-sm);
   padding: 18rpx;
 }
 
@@ -74,7 +70,7 @@
 }
 
 .guide-text {
-  font-size: 24rpx;
+  font-size: var(--text-sm);
   color: var(--primary-dark);
   line-height: 1.6;
 }
@@ -85,17 +81,17 @@
   min-height: 200rpx;
   background: var(--bg-input);
   border: 2rpx solid var(--border-light);
-  border-radius: 12rpx;
+  border-radius: var(--radius-sm);
   padding: 20rpx;
-  font-size: 28rpx;
+  font-size: var(--text-md);
   color: var(--text-primary);
   box-sizing: border-box;
 }
 
 .char-count {
   text-align: right;
-  font-size: 22rpx;
-  color: var(--gray-light);
+  font-size: var(--text-xs);
+  color: var(--text-hint);
   margin-top: 8rpx;
 }
 
@@ -115,7 +111,8 @@
 .uploaded-image {
   width: 100%;
   height: 100%;
-  border-radius: 12rpx;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
 }
 
 .remove-image {
@@ -131,14 +128,15 @@
   align-items: center;
   justify-content: center;
   font-size: 24rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.15);
 }
 
 .add-image {
   width: 160rpx;
   height: 160rpx;
   background: var(--bg-tag);
-  border: 2rpx dashed #D0DAE5;
-  border-radius: 12rpx;
+  border: 2rpx dashed var(--gray-light);
+  border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -147,13 +145,13 @@
 }
 
 .add-icon {
-  font-size: 48rpx;
-  color: var(--gray-light);
+  font-size: 44rpx;
+  color: var(--text-hint);
 }
 
 .add-text {
-  font-size: 22rpx;
-  color: var(--gray-light);
+  font-size: var(--text-xs);
+  color: var(--text-hint);
 }
 
 /* 输入框 */
@@ -162,9 +160,9 @@
   height: 88rpx;
   background: var(--bg-input);
   border: 2rpx solid var(--border-light);
-  border-radius: 12rpx;
+  border-radius: var(--radius-sm);
   padding: 0 24rpx;
-  font-size: 28rpx;
+  font-size: var(--text-md);
   color: var(--text-primary);
   box-sizing: border-box;
 }
@@ -172,7 +170,7 @@
 .picker-input {
   display: flex;
   align-items: center;
-  color: var(--gray-light);
+  color: var(--text-hint);
 }
 
 /* 提交区域 */
@@ -181,5 +179,5 @@
 }
 
 .btn-primary.disabled {
-  opacity: 0.6;
+  opacity: 0.5;
 }
