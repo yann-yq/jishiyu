@@ -28,6 +28,7 @@
 - **后端**：腾讯云 CloudBase（环境 ID：`cloud1-d9gb7hbeu91359bd9`）
 - **云函数**：Node.js
 - **数据库**：CloudBase 云数据库
+- **国际化**：i18n 多语言支持（`i18n/base.json`）
 - **测试**：Jest
 
 ## 本地开发
@@ -58,25 +59,45 @@ npm test
 ## 项目结构
 
 ```
-├── pages/              # 页面
-│   ├── splash/         # 启动页
-│   ├── login/          # 登录页
-│   ├── student-home/   # 学生首页
-│   ├── member-home/    # 队员首页
-│   ├── advisor-home/   # 顾问首页
-│   ├── profile/        # 个人中心
-│   ├── feedback/       # 反馈页
-│   ├── student/        # 学生分包（报修/工单/FAQ）
-│   ├── member/         # 队员分包（大厅/任务）
-│   ├── advisor/        # 顾问分包（管理/队员/统计）
+├── pages/               # 页面
+│   ├── splash/          # 启动页
+│   ├── login/           # 登录页
+│   ├── student-home/    # 学生首页
+│   ├── member-home/     # 队员首页
+│   ├── advisor-home/    # 顾问首页
+│   ├── profile/         # 个人中心
+│   ├── feedback/        # 反馈页
+│   ├── student/         # 学生分包（报修/工单/FAQ）
+│   ├── member/          # 队员分包（大厅/任务）
+│   ├── advisor/         # 顾问分包（管理/队员/统计）
 │   └── shared/          # 共享分包（订单详情/评价）
-├── components/         # 公共组件
-├── cloudfunctions/     # 云函数
-├── behaviors/          # 共享行为
-├── images/             # 图片资源
-├── __tests__/          # 测试文件
-└── database-schemas/   # 数据库表结构文档
+├── components/          # 公共组件
+│   ├── empty-state/     # 空状态占位
+│   ├── icon/            # 通用图标组件
+│   ├── order-card/      # 工单卡片
+│   ├── page-header/     # 页面头部
+│   ├── simple-chart/    # 简易图表
+│   ├── stats-card/      # 数据统计卡片
+│   └── status-badge/    # 状态标签
+├── custom-tab-bar/      # 自定义 TabBar
+├── i18n/                # 国际化语言包
+├── cloudfunctions/      # 云函数
+├── behaviors/           # 共享行为（复用逻辑）
+├── utils/               # 工具函数
+├── images/              # 图片资源
+├── __tests__/           # 测试文件
+└── database-schemas/    # 数据库表结构文档
 ```
+
+## 配置文件
+
+| 文件 | 说明 |
+|------|------|
+| `app.json` | 小程序全局配置 |
+| `app.miniapp.json` | 小程序适配器配置 |
+| `project.config.json` | 项目编译配置 |
+| `project.miniapp.json` | 小程序项目补充配置 |
+| `cloudbaserc.json` | CloudBase 云开发配置 |
 
 ## 贡献指南
 
