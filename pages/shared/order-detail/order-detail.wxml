@@ -167,6 +167,14 @@
   </view>
 </view>
 
+<!-- 加载/错误状态 -->
+<view class="detail-empty" wx:if="{{!order}}">
+  <view class="empty-icon">📋</view>
+  <text class="empty-title">{{error ? '工单未找到' : '加载中...'}}</text>
+  <text class="empty-desc" wx:if="{{error}}">该工单可能已被删除或数据暂未同步</text>
+  <view class="empty-back" bind:tap="goBack">返回</view>
+</view>
+
 <!-- 处理说明弹窗 -->
 <view class="modal-overlay" wx:if="{{showProcessModal}}" bind:tap="closeModal">
   <view class="modal-center" catch:tap="">

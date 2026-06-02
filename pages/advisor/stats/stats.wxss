@@ -182,6 +182,13 @@
   display: block;
 }
 
+.rank-history {
+  font-size: 22rpx;
+  color: var(--primary);
+  margin-top: 4rpx;
+  display: block;
+}
+
 .rank-numbers {
   display: flex;
   gap: 24rpx;

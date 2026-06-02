@@ -8,7 +8,7 @@
  * - 初始化：localStorage → CloudBase（后台加载合并）
  */
 
-const mock = require('./mock.js')
+const config = require('./config.js')
 const util = require('./util.js')
 const notifyConfig = require('./notify-config.js')
 
@@ -17,6 +17,7 @@ let orders = []
 let students = []
 let members = []
 let advisors = []
+let cachedHistoryTotal = 0  // 历史工单总量（从 users 表 orderCount 汇总）
 
 // CloudBase 引用（延迟初始化，防止未完成云初始化就调用）
 let db = null
@@ -118,15 +119,30 @@ const store = {
    */
   init() {
     try {
-      const savedOrders = wx.getStorageSync('app_orders')
-      const savedUsers = wx.getStorageSync('app_users')
+      // 清除旧的 mock 缓存数据
+      let savedOrders = wx.getStorageSync('app_orders')
+      let savedUsers = wx.getStorageSync('app_users')
+      if (savedOrders) {
+        const parsed = JSON.parse(savedOrders)
+        // 检测旧 mock 数据（ID 以 'o00' 开头）
+        if (parsed.some && parsed.some(o => o.id && o.id.startsWith('o00'))) {
+          console.log('[Store] 清除旧的 mock 缓存数据')
+          wx.removeStorageSync('app_orders')
+          wx.removeStorageSync('app_users')
+          wx.removeStorageSync('current_role')
+          wx.removeStorageSync('current_user_id')
+          savedOrders = null
+          savedUsers = null
+        }
+      }
+
       const savedRole = wx.getStorageSync('current_role')
       const savedUserId = wx.getStorageSync('current_user_id')
 
-      orders = savedOrders ? JSON.parse(savedOrders) : deepCopy(mock.orders)
-      students = savedUsers ? JSON.parse(savedUsers).students : deepCopy(mock.students)
-      members = savedUsers ? JSON.parse(savedUsers).members : deepCopy(mock.members)
-      advisors = savedUsers ? JSON.parse(savedUsers).advisors : deepCopy(mock.advisors)
+      orders = savedOrders ? JSON.parse(savedOrders) : []
+      students = savedUsers ? JSON.parse(savedUsers).students : []
+      members = savedUsers ? JSON.parse(savedUsers).members : []
+      advisors = savedUsers ? JSON.parse(savedUsers).advisors : []
 
       if (savedRole && savedUserId) {
         this.currentRole = savedRole
@@ -134,10 +150,10 @@ const store = {
       }
     } catch (e) {
       console.error('Store init error:', e)
-      orders = deepCopy(mock.orders)
-      students = deepCopy(mock.students)
-      members = deepCopy(mock.members)
-      advisors = deepCopy(mock.advisors)
+      orders = []
+      students = []
+      members = []
+      advisors = []
     }
 
     // 后台从 CloudBase 加载数据
@@ -154,12 +170,10 @@ const store = {
     const d = _getDb()
     if (!d) return
 
+    // 更新当前用户信息
     try {
-      // 获取当前用户信息
       if (this.currentUser && this.currentUser._openid) {
-        const userRes = await d.collection('users').where({
-          _openid: this.currentUser._openid
-        }).get()
+        const userRes = await d.collection('users').where({ _openid: this.currentUser._openid }).get()
         if (userRes.data && userRes.data.length > 0) {
           const cloudUser = userRes.data[0]
           this.currentUser = { ...this.currentUser, ...cloudUser, openid: cloudUser._openid }
@@ -169,18 +183,22 @@ const store = {
       console.warn('CloudBase 用户同步失败:', e)
     }
 
+    // 加载全部工单（不限于当前用户，所有角色的工单都需要）
     try {
-      // 加载工单数据
-      if (this.currentUser && this.currentUser._openid) {
-        const orderRes = await d.collection('orders').where({
-          _openid: this.currentUser._openid
-        }).get()
-        if (orderRes.data && orderRes.data.length > 0) {
-          this._mergeOrders(orderRes.data)
-        }
+      const orderRes = await d.collection('orders').get()
+      if (orderRes.data && orderRes.data.length > 0) {
+        this._mergeOrders(orderRes.data)
       }
     } catch (e) {
       console.warn('CloudBase 工单同步失败:', e)
+    }
+
+    // 汇总历史工单总量（users 表中所有 orderCount 之和）
+    try {
+      const userRes = await d.collection('users').get()
+      cachedHistoryTotal = (userRes.data || []).reduce((sum, u) => sum + (u.orderCount || 0), 0)
+    } catch (e) {
+      cachedHistoryTotal = 0
     }
   },
 
@@ -200,13 +218,15 @@ const store = {
   },
 
   _restoreUser(role, userId) {
+    let found
     if (role === 'student') {
-      this.currentUser = { ...students.find(s => s.id === userId) || students[0], role: 'student' }
+      found = students.find(s => s.id === userId) || students[0]
     } else if (role === 'member') {
-      this.currentUser = { ...members.find(m => m.id === userId) || members[0], role: 'member' }
+      found = members.find(m => m.id === userId) || members[0]
     } else if (role === 'advisor') {
-      this.currentUser = { ...advisors.find(a => a.id === userId) || advisors[0], role: 'advisor' }
+      found = advisors.find(a => a.id === userId) || advisors[0]
     }
+    this.currentUser = found ? { ...found, role } : null
   },
 
   _save() {
@@ -328,9 +348,45 @@ const store = {
     // 直接调用 CloudBase
     try {
       const db = wx.cloud.database()
+
+      // 检查是否已存在同名同角色的用户（导入的历史数据）
+      const exist = await db.collection('users').where({
+        name: extra.name,
+        role: role
+      }).get()
+
+      if (exist.data.length > 0) {
+        // 已存在 → 只更新用户提供的信息，保留历史数据（orderCount、joinDate 等）
+        const docId = exist.data[0]._id
+        const updateData = {
+          nickName: userData.nickName,
+          avatarUrl: userData.avatarUrl,
+          name: userData.name,
+          phone: userData.phone,
+          department: userData.department,
+          grade: userData.grade,
+          updatedAt: util.formatTime(new Date())
+        }
+        await db.collection('users').doc(docId).update({ data: updateData })
+        wx.showToast({ title: '登录成功', icon: 'success', duration: 1500 })
+        // 以云端历史数据为底，只覆写用户本次输入的信息
+        const mergedUser = {
+          ...exist.data[0],
+          nickName: userData.nickName,
+          avatarUrl: userData.avatarUrl,
+          name: userData.name,
+          phone: userData.phone,
+          department: userData.department,
+          grade: userData.grade,
+          id: docId
+        }
+        this._addUserToLocalCache(mergedUser, role)
+        return mergedUser
+      }
+
+      // 新用户 → 创建
       const res = await db.collection('users').add({ data: userData })
       wx.showToast({ title: '云端注册成功', icon: 'success', duration: 1500 })
-      console.log('CloudBase写入成功:', res._id)
       const newUser = { ...userData, id: res._id }
       this._addUserToLocalCache(newUser, role)
       return newUser
@@ -347,10 +403,7 @@ const store = {
    */
   async loginByAccount(role, account, password) {
     const d = _getDb()
-    if (!d) {
-      console.log('CloudBase未就绪，使用本地兜底')
-      return this.loginMock(role)
-    }
+    if (!d) return null
 
     try {
       const res = await d.collection('users').where({
@@ -369,12 +422,32 @@ const store = {
         return user
       }
 
-      // CloudBase 查不到，兜底
-      console.log('CloudBase未找到用户，使用本地兜底')
-      return this.loginMock(role)
+      return null
     } catch (e) {
       console.error('loginByAccount error:', e)
-      return this.loginMock(role)
+      return null
+    }
+  },
+
+  /** 学生通过姓名登录（已有账号） */
+  async loginStudent(name, phone) {
+    const d = _getDb()
+    if (!d) return null
+    try {
+      const res = await d.collection('users').where({ name, role: 'student' }).get()
+      if (res.data && res.data.length > 0) {
+        const user = res.data[0]
+        user.id = user._id
+        // 更新最后登录信息
+        d.collection('users').doc(user._id).update({
+          data: { phone: phone || user.phone, updatedAt: util.formatTime(new Date()) }
+        }).catch(() => {})
+        return user
+      }
+      return null
+    } catch (e) {
+      console.error('loginStudent error:', e)
+      return null
     }
   },
 
@@ -385,8 +458,8 @@ const store = {
   async verifyInviteCode(code, role) {
     const d = _getDb()
     if (!d) {
-      console.log('CloudBase未就绪，使用本地兜底')
-      return code === '251314' && role === 'member'
+      wx.showToast({ title: '网络异常，请稍后重试', icon: 'none' })
+      return false
     }
 
     try {
@@ -418,12 +491,10 @@ const store = {
         return true
       }
 
-      // CloudBase 查不到，本地兜底
-      console.log('CloudBase未找到邀请码，使用本地兜底')
-      return code === '251314' && role === 'member'
+      return false
     } catch (e) {
       console.error('verifyInviteCode error:', e)
-      return code === '251314' && role === 'member'
+      return false
     }
   },
 
@@ -505,15 +576,24 @@ const store = {
   },
 
   /** Mock 回退登录 */
+  /** 仅用于离线调试，生产环境不应调用 */
   loginMock(role, userInfo = {}, extra = {}) {
-    this.currentRole = role
-    let user
-    if (role === 'student') {
-      user = { ...students[0], role: 'student', nickName: userInfo.nickName || '', avatarUrl: userInfo.avatarUrl || '', ...extra }
-    } else if (role === 'member') {
-      user = { ...members[0], role: 'member', nickName: userInfo.nickName || '', avatarUrl: userInfo.avatarUrl || '', ...extra }
-    } else if (role === 'advisor') {
-      user = { ...advisors[0], role: 'advisor', nickName: userInfo.nickName || '', avatarUrl: userInfo.avatarUrl || '', ...extra }
+    const preset = role === 'student' ? students[0] : role === 'member' ? members[0] : advisors[0]
+    if (!preset && !extra.name) return null  // 无任何数据来源，拒绝创建空用户
+    const user = {
+      id: (preset && preset.id) || extra.id || 'local_' + Date.now().toString(36),
+      name: (preset && preset.name) || extra.name || '用户',
+      phone: (preset && preset.phone) || extra.phone || '',
+      department: (preset && preset.department) || extra.department || '',
+      grade: (preset && preset.grade) || extra.grade || '',
+      joinDate: (preset && preset.joinDate) || extra.joinDate || '',
+      orderCount: (preset && preset.orderCount) || 0,
+      rating: (preset && preset.rating) || 0,
+      role: role,
+      nickName: userInfo.nickName || '',
+      avatarUrl: userInfo.avatarUrl || '',
+      account: extra.account || '',
+      password: extra.password || ''
     }
     this.currentUser = user
     this._save()
@@ -547,6 +627,38 @@ const store = {
     catch (e) { console.error('getOrdersByMember error:', e); return [] }
   },
 
+  /** 从云端查询队员/顾问自己的工单统计 */
+  async getMyOrderStats(userId) {
+    const d = _getDb()
+    if (!d) {
+      const local = this.getOrdersByMember(userId)
+      return { total: local.length, processing: local.filter(o => o.status === 'processing').length, completed: local.filter(o => o.status === 'completed' || o.status === 'reviewed').length }
+    }
+    try {
+      // 并行查询：云端工单 + 当前用户的历史 orderCount（用姓名+角色匹配更稳）
+      const userName = this.currentUser ? this.currentUser.name : ''
+      const userRole = this.currentRole || ''
+      const [orderRes, userRes] = await Promise.all([
+        d.collection('orders').where({ assignedMember: userId }).get(),
+        (userName && userRole) 
+          ? d.collection('users').where({ name: userName, role: userRole }).get()
+          : Promise.resolve({ data: [] })
+      ])
+      const cloudOrders = orderRes.data || []
+      const userData = (userRes.data && userRes.data.length > 0) ? userRes.data[0] : {}
+      const historyCount = userData.orderCount || 0
+      return {
+        total: historyCount + cloudOrders.length,
+        processing: cloudOrders.filter(o => o.status === 'processing').length,
+        completed: cloudOrders.filter(o => o.status === 'completed' || o.status === 'reviewed').length
+      }
+    } catch (e) {
+      console.error('getMyOrderStats error:', e)
+      const local = this.getOrdersByMember(userId)
+      return { total: local.length, processing: local.filter(o => o.status === 'processing').length, completed: local.filter(o => o.status === 'completed' || o.status === 'reviewed').length }
+    }
+  },
+
   /** 获取所有工单 */
   getAllOrders() {
     try { return [...(orders || [])].sort((a, b) => b.createTime.localeCompare(a.createTime)) }
@@ -559,7 +671,7 @@ const store = {
       if (!keyword || keyword.trim() === '') return this.getAllOrders()
       const kw = keyword.trim().toLowerCase()
       const typeLabels = {}
-      ;(mock.problemTypes || []).forEach(t => { typeLabels[t.key] = t.label })
+      ;(config.problemTypes || []).forEach(t => { typeLabels[t.key] = t.label })
       return (orders || []).filter(o =>
         (o.studentName || '').includes(kw) ||
         (o.studentId || '').toLowerCase().includes(kw) ||
@@ -689,6 +801,12 @@ const store = {
     }
     this._save()
     this._syncOrderToCloud(order)
+
+    // 若指定队员分配，云端累加该队员接单数
+    if (approved && assignTo) {
+      this._incrementMemberOrderCount(assignTo)
+    }
+
     this.emit('orders:changed', { order, action: 'review' })
     return true
     } catch (e) { console.error('reviewOrder error:', e); return false }
@@ -701,8 +819,9 @@ const store = {
     if (!order) return false
     if (order.status !== 'pending_accept') return false
 
+    const memberId = this.currentUser.id || this.currentUser._openid
     order.status = 'processing'
-    order.assignedMember = this.currentUser.id || this.currentUser._openid
+    order.assignedMember = memberId
     order.memberName = this.currentUser.name
     order.memberPhone = this.currentUser.phone
     order.timeline.push({
@@ -713,9 +832,26 @@ const store = {
     })
     this._save()
     this._syncOrderToCloud(order)
+
+    // 云端累加队员接单数
+    this._incrementMemberOrderCount(memberId)
+
     this.emit('orders:changed', { order, action: 'accept' })
     return true
     } catch (e) { console.error('acceptOrder error:', e); return false }
+  },
+
+  /** 云端累加队员 orderCount */
+  async _incrementMemberOrderCount(memberId) {
+    try {
+      const d = _getDb()
+      if (!d) return
+      await d.collection('users').doc(memberId).update({
+        data: { orderCount: _.inc(1) }
+      })
+    } catch (e) {
+      console.warn('orderCount 累加失败:', e.message || e)
+    }
   },
 
   /** 更新工单状态 */
@@ -761,11 +897,11 @@ const store = {
 
   /** 获取状态信息 */
   getStatusMap() {
-    return mock.statusMap
+    return config.statusMap
   },
 
   getStatusFlow() {
-    return mock.statusFlow
+    return config.statusFlow
   },
 
   // ========== 用户管理 ==========
@@ -787,11 +923,11 @@ const store = {
   // ========== 公告/FAQ ==========
 
   getFAQs() {
-    return mock.faqs
+    return []
   },
 
   getAnnouncements() {
-    return mock.announcements
+    return []
   },
 
   // ========== 数据统计 ==========
@@ -808,21 +944,56 @@ const store = {
       pendingReview: orders.filter(o => o.status === 'pending_review').length,
       processing: orders.filter(o => o.status === 'processing').length,
       completed: orders.filter(o => o.status === 'completed' || o.status === 'reviewed').length,
-      total: orders.length,
+      total: cachedHistoryTotal + orders.length,
       rejected: orders.filter(o => o.status === 'rejected').length,
       cancelled: orders.filter(o => o.status === 'cancelled').length
     }
     } catch (e) { console.error('getDashboardStats error:', e); return { todayNew: 0, pendingReview: 0, processing: 0, completed: 0, total: 0, rejected: 0, cancelled: 0 } }
   },
 
+  /** 从云端获取仪表盘统计数据 */
+  async getDashboardStatsFromCloud() {
+    const d = _getDb()
+    if (!d) return this.getDashboardStats()
+    try {
+      const [orderRes, userRes] = await Promise.all([
+        d.collection('orders').get(),
+        d.collection('users').get()
+      ])
+      const cloudOrders = orderRes.data || []
+      const cloudUsers = userRes.data || []
+
+      // 历史总工单 = 所有用户 orderCount 之和
+      const historyTotal = cloudUsers.reduce((sum, u) => sum + (u.orderCount || 0), 0)
+
+      const today = util.formatTime(new Date()).split(' ')[0]
+      const todayOrders = cloudOrders.filter(o => {
+        const orderDate = (o.createTime || '').replace(/-/g, '/').split(' ')[0]
+        return orderDate === today
+      })
+      return {
+        todayNew: todayOrders.length,
+        pendingReview: cloudOrders.filter(o => o.status === 'pending_review').length,
+        processing: cloudOrders.filter(o => o.status === 'processing').length,
+        completed: cloudOrders.filter(o => o.status === 'completed' || o.status === 'reviewed').length,
+        total: historyTotal + cloudOrders.length,  // 历史70 + 云端实时
+        rejected: cloudOrders.filter(o => o.status === 'rejected').length,
+        cancelled: cloudOrders.filter(o => o.status === 'cancelled').length
+      }
+    } catch (e) {
+      console.error('getDashboardStatsFromCloud error:', e)
+      return this.getDashboardStats()
+    }
+  },
+
   getProblemTypeStats() {
     try {
     const stats = {}
-    mock.problemTypes.forEach(t => { stats[t.key] = 0 })
+    config.problemTypes.forEach(t => { stats[t.key] = 0 })
     orders.forEach(o => {
       if (stats[o.problemType] !== undefined) stats[o.problemType]++
     })
-    return mock.problemTypes.map(t => ({ ...t, count: stats[t.key] || 0 }))
+    return config.problemTypes.map(t => ({ ...t, count: stats[t.key] || 0 }))
     } catch (e) { console.error('getProblemTypeStats error:', e); return [] }
   },
 
@@ -831,12 +1002,15 @@ const store = {
     catch (e) { console.error('getMemberStats error:', e); return [] }
   },
 
-  /** 从云端加载真实队员列表 */
+  /** 从云端加载真实队员和顾问列表 */
   async getMembersFromCloud() {
     const d = _getDb()
     if (!d) return this.getMemberStats()
     try {
-      const res = await d.collection('users').where({ role: 'member' }).get()
+      const res = await d.collection('users').where(_.or([
+        { role: 'member' },
+        { role: 'advisor' }
+      ])).get()
       const cloudMembers = (res.data || []).map(m => ({
         id: m._id,
         name: m.name || m.nickName || '未知',
@@ -844,18 +1018,18 @@ const store = {
         department: m.department || '',
         joinDate: m.joinDate || '',
         rating: m.rating || 0,
-        orderCount: m.orderCount || 0
+        historyCount: m.orderCount || 0   // 历史累计工单数
       }))
-      // 合并本地工单统计
+      // 合并本地实时工单统计
       return cloudMembers.map(m => {
         const memberOrders = orders.filter(o => o.assignedMember === m.id)
         return {
           ...m,
-          totalOrders: memberOrders.length,
+          totalOrders: m.historyCount + memberOrders.length,  // 历史累计 + 线上实时
           completedOrders: memberOrders.filter(o => o.status === 'completed' || o.status === 'reviewed').length,
           processingOrders: memberOrders.filter(o => o.status === 'processing').length
         }
-      }).sort((a, b) => b.completedOrders - a.completedOrders)
+      }).sort((a, b) => b.totalOrders - a.totalOrders)
     } catch (e) {
       console.error('getMembersFromCloud error:', e)
       return this.getMemberStats()
@@ -875,11 +1049,11 @@ const store = {
   },
 
   getProblemTypes() {
-    return mock.problemTypes
+    return config.problemTypes
   },
 
   getQuickTemplates() {
-    return mock.quickTemplates
+    return config.quickTemplates
   }
 }
 

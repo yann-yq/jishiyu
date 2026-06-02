@@ -1,4 +1,3 @@
-// pages/member-home/home.js
 const app = getApp()
 
 Page({
@@ -11,22 +10,24 @@ Page({
 
   onLoad() { this.loadData() },
 
-  onShow() {
-    this.loadData()
-  },
+  onShow() { this.loadData() },
 
-  loadData() {
+  async loadData() {
     const store = app.globalData.store
     const user = store.getCurrentUser()
     if (!user) return
-    const orders = store.getOrdersByMember(user.id)
-    const pendingCount = store.getOrdersByStatus('pending_accept').length
+
+    const [myStats, pendingCount] = await Promise.all([
+      store.getMyOrderStats(user.id),
+      Promise.resolve(store.getOrdersByStatus('pending_accept').length)
+    ])
+
     this.setData({
       user,
       stats: {
-        totalOrders: orders.length,
-        processingOrders: orders.filter(o => o.status === 'processing').length,
-        completedOrders: orders.filter(o => o.status === 'completed' || o.status === 'reviewed').length
+        totalOrders: myStats.total,       // 云端实际接单数
+        processingOrders: myStats.processing,
+        completedOrders: myStats.completed
       },
       pendingCount,
       loading: false

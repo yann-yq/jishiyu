@@ -1,14 +1,41 @@
 <scroll-view type="list" scroll-y style="height: calc(100vh - env(safe-area-inset-bottom))">
   <view class="members-page">
 
-    <page-header title="队员管理" subtitle="查看队员信息与统计" role="advisor" />
+    <page-header title="团队管理" subtitle="查看队员与顾问信息" role="advisor" />
 
+    <!-- 邀请码管理 -->
+    <view class="invite-section">
+      <view class="invite-header">
+        <view class="section-title">邀请码管理</view>
+        <view class="invite-toggle" bind:tap="toggleInviteList">
+          {{showInviteList ? '收起' : '展开'}}
+        </view>
+      </view>
+
+      <!-- 邀请码列表 -->
+      <view class="invite-list" wx:if="{{showInviteList}}">
+        <view class="invite-item" wx:for="{{inviteCodes}}" wx:key="_id">
+          <view class="invite-code-text">{{item.code}}</view>
+          <view class="invite-meta">
+            <text class="invite-role">{{item.role === 'member' ? '队员' : item.role}}</text>
+            <text class="invite-uses">已用 {{item.usedCount}}/{{item.maxUses}}</text>
+            <text class="invite-status {{item.isActive ? 'active' : 'expired'}}">{{item.isActive ? '有效' : '已失效'}}</text>
+          </view>
+        </view>
+        <view class="invite-empty" wx:if="{{inviteCodes.length === 0}}">暂无邀请码</view>
+      </view>
+
+      <view class="btn-outline-sm" bind:tap="showCreateInvite">+ 生成新邀请码</view>
+    </view>
+
+    <!-- 队员列表 -->
+    <view class="section-title team-title">团队成员</view>
     <view class="member-list">
       <view class="member-card" wx:for="{{members}}" wx:key="id">
         <view class="member-avatar">{{item.name[0]}}</view>
         <view class="member-info">
           <view class="member-name">{{item.name}}</view>
-          <view class="member-phone">{{item.phone}}</view>
+          <view class="member-phone">{{item.phone || '未填写'}}</view>
           <view class="member-join">加入时间：{{item.joinDate}}</view>
         </view>
         <view class="member-stats-row">
@@ -30,3 +57,39 @@
 
   </view>
 </scroll-view>
+
+<!-- 创建邀请码弹窗 -->
+<view class="modal-overlay {{showCreateModal ? 'show' : ''}}" bind:tap="closeCreateModal">
+  <view class="modal-card" catch:tap="noop">
+    <view class="modal-title">生成邀请码</view>
+
+    <view class="modal-field">
+      <text class="mf-label">角色</text>
+      <view class="mf-options">
+        <view class="mf-opt {{createRole === 'member' ? 'active' : ''}}" data-role="member" bind:tap="selectRole">队员</view>
+        <view class="mf-opt {{createRole === 'advisor' ? 'active' : ''}}" data-role="advisor" bind:tap="selectRole">顾问</view>
+      </view>
+    </view>
+
+    <view class="modal-field">
+      <text class="mf-label">最大使用次数</text>
+      <input class="mf-input" type="number" value="{{createMaxUses}}" bind:input="onMaxUsesInput" />
+    </view>
+
+    <view class="modal-field">
+      <text class="mf-label">有效期（天）</text>
+      <input class="mf-input" type="number" value="{{createExpireDays}}" bind:input="onExpireInput" />
+    </view>
+
+    <!-- 生成结果 -->
+    <view class="invite-result" wx:if="{{generatedCode}}">
+      <text class="ir-label">邀请码已生成：</text>
+      <text class="ir-code">{{generatedCode}}</text>
+    </view>
+
+    <view class="modal-actions">
+      <view class="btn-outline-sm" bind:tap="closeCreateModal">取消</view>
+      <view class="btn-primary-sm" bind:tap="doCreateInvite" loading="{{creating}}">生成</view>
+    </view>
+  </view>
+</view>

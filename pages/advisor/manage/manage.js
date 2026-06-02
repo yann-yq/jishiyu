@@ -2,8 +2,6 @@ const app = getApp()
 const util = require('../../../utils/util.js')
 
 Component({
-  behaviors: [require('../../../behaviors/load-behavior.js')],
-
   data: {
     role: 'advisor',
     orders: [],
@@ -27,8 +25,12 @@ Component({
     attached() {
       const store = app.globalData.store
       this.setData({ searchHistory: util.getSearchHistory() })
+      this.loadOrders()
       this._loadMembers()
-    },
+    }
+  },
+
+  pageLifetimes: {
     show() {
       this.loadOrders()
       this.setData({ searchHistory: util.getSearchHistory() })
@@ -146,6 +148,21 @@ Component({
 
     closeModal() {
       this.setData({ showAssignModal: false, currentOrderId: '' })
+    },
+
+    onRefresh() {
+      this.loadOrders()
+      setTimeout(() => this.setData({ refresherTriggered: false }), 500)
+    },
+
+    switchTab(e) {
+      this.setData({ activeTab: e.currentTarget.dataset.key }, () => this.loadOrders())
+    },
+
+    goDetail(e) {
+      const orderId = (e.detail && e.detail.order) ? e.detail.order.id : e.currentTarget.dataset.id
+      const role = this.data.role || 'advisor'
+      wx.navigateTo({ url: `/pages/shared/order-detail/order-detail?id=${orderId}&role=${role}` })
     }
   }
 })

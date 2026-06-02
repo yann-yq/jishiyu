@@ -28,6 +28,9 @@ Component({
     account: '',
     password: '',
 
+    // 学生模式：'register' | 'login'
+    studentMode: 'register',
+
     // 状态
     loading: false,
     errorMsg: ''
@@ -55,7 +58,6 @@ Component({
 
     onChooseAvatar(e) {
       const avatarUrl = e.detail.avatarUrl
-      console.log('获取到头像:', avatarUrl)
       this.setData({ avatarUrl, errorMsg: '' })
     },
 
@@ -109,34 +111,66 @@ Component({
     onDeptInput(e) { this.setData({ formDepartment: e.detail.value }) },
     onGradeInput(e) { this.setData({ formGrade: e.detail.value }) },
 
+    toggleStudentMode() {
+      const mode = this.data.studentMode === 'login' ? 'register' : 'login'
+      this.setData({ studentMode: mode, errorMsg: '' })
+    },
+
     async submitStudent() {
-      const { formName, formPhone, formDepartment, formGrade } = this.data
+      const { formName, formPhone, formDepartment, formGrade, studentMode } = this.data
       if (!formName.trim()) {
         wx.showToast({ title: '请输入姓名', icon: 'none' })
-        return
-      }
-      if (!formPhone.trim() || !/^1[3-9]\d{9}$/.test(formPhone.trim())) {
-        wx.showToast({ title: '请输入正确的手机号', icon: 'none' })
         return
       }
 
       this.setData({ loading: true })
       const store = app.globalData.store
+
+      // 登录模式：直接用姓名查找已有账号
+      if (studentMode === 'login') {
+        try {
+          const user = await store.loginStudent(formName.trim(), formPhone.trim())
+          if (user) {
+            user.nickName = this.data.nickName
+            user.avatarUrl = this.data.avatarUrl
+            this._finalizeLogin('student', user)
+            return
+          }
+          wx.showToast({ title: '未找到账号，请先注册', icon: 'none' })
+          this.setData({ loading: false })
+          return
+        } catch (e) {
+          console.error('学生登录失败:', e)
+          wx.showToast({ title: '登录失败，请重试', icon: 'none' })
+          this.setData({ loading: false })
+          return
+        }
+      }
+
+      // 注册模式
+      if (!formPhone.trim() || !/^1[3-9]\d{9}$/.test(formPhone.trim())) {
+        wx.showToast({ title: '请输入正确的手机号', icon: 'none' })
+        this.setData({ loading: false })
+        return
+      }
       const extra = {
         name: formName.trim(),
         phone: formPhone.trim(),
         department: formDepartment.trim(),
         grade: formGrade.trim()
       }
-
       try {
         let user = await store.registerUser('student', { nickName: this.data.nickName, avatarUrl: this.data.avatarUrl }, extra)
-        console.log('学生注册结果:', user)
-        if (!user) user = this._getFallbackUser('student', extra)
+        if (!user) {
+          wx.showToast({ title: '注册失败，请重试', icon: 'none' })
+          this.setData({ loading: false })
+          return
+        }
         this._finalizeLogin('student', user)
       } catch (e) {
         console.error('注册失败:', e)
-        this._finalizeLogin('student', this._getFallbackUser('student', extra))
+        wx.showToast({ title: '网络异常，请稍后重试', icon: 'none' })
+        this.setData({ loading: false })
       }
     },
 
@@ -192,12 +226,16 @@ Component({
 
       try {
         let user = await store.registerUser('member', { nickName: this.data.nickName, avatarUrl: this.data.avatarUrl }, extra)
-        console.log('队员注册结果:', user)
-        if (!user) user = this._getFallbackUser('member', extra)
+        if (!user) {
+          wx.showToast({ title: '注册失败，请重试', icon: 'none' })
+          this.setData({ loading: false })
+          return
+        }
         this._finalizeLogin('member', user)
       } catch (e) {
         console.error('注册失败:', e)
-        this._finalizeLogin('member', this._getFallbackUser('member', extra))
+        wx.showToast({ title: '网络异常，请稍后重试', icon: 'none' })
+        this.setData({ loading: false })
       }
     },
 
@@ -227,18 +265,18 @@ Component({
 
       try {
         const user = await store.loginByAccount('advisor', account.trim(), password.trim())
-        console.log('loginByAccount 结果:', user)
         if (user) {
           user.nickName = this.data.nickName
           user.avatarUrl = this.data.avatarUrl
           this._finalizeLogin('advisor', user)
           return
         }
-        console.log('CloudBase登录返回null，使用dev兜底')
-        this._finalizeLogin('advisor', this._getFallbackUser('advisor', { account: account.trim(), name: '管理员' }))
+        wx.showToast({ title: '账号或密码错误', icon: 'none' })
+        this.setData({ loading: false })
       } catch (e) {
         console.error('登录异常:', e)
-        this._finalizeLogin('advisor', this._getFallbackUser('advisor'))
+        wx.showToast({ title: '网络异常，请稍后重试', icon: 'none' })
+        this.setData({ loading: false })
       }
     },
 

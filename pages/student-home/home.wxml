@@ -58,6 +58,7 @@
           </view>
           <icon name="chevron-right" size="28" color="#BDC3C7" />
         </view>
+
         <view class="template-section">
           <view class="template-title">常见问题快速报修</view>
           <view class="template-grid">

@@ -16,12 +16,32 @@ Component({
       const pages = getCurrentPages()
       const currentPage = pages[pages.length - 1]
       const options = currentPage.options || {}
-
-      const store = app.globalData.store
       const orderId = options.id
       const role = options.role || 'student'
-      const order = store.getOrderById(orderId)
 
+      const store = app.globalData.store
+      let order = store.getOrderById(orderId)
+
+      if (!order) {
+        // 本地没有，延迟重试（等云端加载完）
+        setTimeout(() => {
+          const retry = store.getOrderById(orderId)
+          if (retry) {
+            this._initOrder(retry, role)
+          } else {
+            this._showNotFound()
+          }
+        }, 800)
+        return
+      }
+
+      this._initOrder(order, role)
+    }
+  },
+
+  methods: {
+    _initOrder(order, role) {
+      const store = app.globalData.store
       const typeLabels = {}
       store.getProblemTypes().forEach(t => { typeLabels[t.key] = t })
 
@@ -37,10 +57,11 @@ Component({
         statusFlow: store.getStatusFlow(),
         typeLabels
       })
-    }
-  },
+    },
 
-  methods: {
+    _showNotFound() {
+      this.setData({ order: null, error: true })
+    },
     // 学生操作
     cancelOrder() {
       wx.showModal({
@@ -146,6 +167,10 @@ Component({
         current: this.data.order.images[idx],
         urls: this.data.order.images
       })
+    },
+
+    goBack() {
+      wx.navigateBack()
     },
 
     copyPhone(e) {

@@ -1,4 +1,3 @@
-// pages/advisor-home/home.js
 const app = getApp()
 
 Page({
@@ -12,20 +11,23 @@ Page({
 
   onLoad() { this.loadData() },
 
-  onShow() {
-    this.loadData()
-  },
+  onShow() { this.loadData() },
 
-  loadData() {
+  async loadData() {
     const store = app.globalData.store
     const user = store.getCurrentUser()
     if (!user) return
+
     const stats = store.getDashboardStats()
-    const memberStats = {}
-    const orders = store.getOrdersByMember(user.id)
-    memberStats.total = orders.length
-    memberStats.processing = orders.filter(o => o.status === 'processing').length
-    memberStats.completed = orders.filter(o => o.status === 'completed' || o.status === 'reviewed').length
+
+    // 顾问自己的工单（队员模式下显示）
+    const myStats = await store.getMyOrderStats(user.id)
+    const memberStats = {
+      total: myStats.total,
+      processing: myStats.processing,
+      completed: myStats.completed
+    }
+
     this.setData({ user, stats, memberStats, loading: false })
   },
 

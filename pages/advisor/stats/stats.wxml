@@ -52,7 +52,7 @@
     <!-- 队员接单排行 -->
     <view class="section">
       <view class="section-header">
-        <view class="section-title">队员接单排行</view>
+        <view class="section-title">团队接单排行</view>
       </view>
       <empty-state wx:if="{{memberStats.length === 0}}" icon="member" text="暂无队员数据" subtext="队员注册并接单后，排行将在此展示" />
       <view class="rank-list" wx:else>
@@ -62,12 +62,12 @@
           </view>
           <view class="rank-info">
             <text class="rank-name">{{item.name}}</text>
-            <text class="rank-phone">{{item.phone}}</text>
+            <text class="rank-phone">{{item.phone || '未填写'}}</text>
           </view>
           <view class="rank-numbers">
             <view class="rn-item">
               <text class="rn-val">{{item.totalOrders}}</text>
-              <text class="rn-tip">总接单</text>
+              <text class="rn-tip">线上接单</text>
             </view>
             <view class="rn-item">
               <text class="rn-val orange">{{item.processingOrders}}</text>

@@ -105,8 +105,8 @@
 
     <!-- ========== Step 3a: 学生注册表单 ========== -->
     <view class="form-section" wx:if="{{step === 'studentForm'}}">
-      <view class="section-title">学生信息</view>
-      <view class="section-subtitle">填写基本信息即可开始使用</view>
+      <view class="section-title">{{studentMode === 'login' ? '学生登录' : '学生信息'}}</view>
+      <view class="section-subtitle">{{studentMode === 'login' ? '已有账号，输入姓名登录' : '填写基本信息即可开始使用'}}</view>
 
       <view class="user-preview">
         <image class="user-avatar-sm" src="{{avatarUrl}}" mode="aspectFill"></image>
@@ -119,19 +119,24 @@
         <input class="form-input" placeholder="请输入你的真实姓名" value="{{formName}}" bind:input="onNameInput" />
       </view>
       <view class="input-group">
-        <text class="input-label">手机号 *</text>
+        <text class="input-label">手机号 {{studentMode === 'login' ? '' : '*'}}</text>
         <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号" value="{{formPhone}}" bind:input="onPhoneInput" />
       </view>
-      <view class="input-group">
-        <text class="input-label">所在院系</text>
-        <input class="form-input" placeholder="如：计算机科学与技术" value="{{formDepartment}}" bind:input="onDeptInput" />
-      </view>
-      <view class="input-group">
-        <text class="input-label">年级</text>
-        <input class="form-input" placeholder="如：2023级" value="{{formGrade}}" bind:input="onGradeInput" />
-      </view>
+      <block wx:if="{{studentMode === 'register'}}">
+        <view class="input-group">
+          <text class="input-label">所在院系</text>
+          <input class="form-input" placeholder="如：计算机科学与技术" value="{{formDepartment}}" bind:input="onDeptInput" />
+        </view>
+        <view class="input-group">
+          <text class="input-label">年级</text>
+          <input class="form-input" placeholder="如：2023级" value="{{formGrade}}" bind:input="onGradeInput" />
+        </view>
+      </block>
 
-      <button class="btn-primary" hover-class="btn-primary-hover" bind:tap="submitStudent" loading="{{loading}}">注册并进入</button>
+      <button class="btn-primary" hover-class="btn-primary-hover" bind:tap="submitStudent" loading="{{loading}}">{{studentMode === 'login' ? '登录' : '注册并进入'}}</button>
+      <view class="login-toggle" bind:tap="toggleStudentMode">
+        {{studentMode === 'login' ? '新用户？点击注册' : '已有账号？直接登录'}}
+      </view>
       <view class="back-link" bind:tap="backToRoleSelect">← 重新选择身份</view>
     </view>
 

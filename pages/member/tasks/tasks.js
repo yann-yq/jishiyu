@@ -1,8 +1,6 @@
 const app = getApp()
 
 Component({
-  behaviors: [require('../../../behaviors/load-behavior.js')],
-
   data: {
     role: 'member',
     orders: [],
@@ -19,7 +17,12 @@ Component({
   },
 
   lifetimes: {
-    attached() {},
+    attached() {
+      this.loadOrders()
+    }
+  },
+
+  pageLifetimes: {
     show() {
       this.loadOrders()
     }
@@ -65,6 +68,21 @@ Component({
 
     closeModal() {
       this.setData({ showProcessModal: false })
+    },
+
+    onRefresh() {
+      this.loadOrders()
+      setTimeout(() => this.setData({ refresherTriggered: false }), 500)
+    },
+
+    switchTab(e) {
+      this.setData({ activeTab: e.currentTarget.dataset.key }, () => this.loadOrders())
+    },
+
+    goDetail(e) {
+      const orderId = (e.detail && e.detail.order) ? e.detail.order.id : e.currentTarget.dataset.id
+      const role = this.data.role || 'member'
+      wx.navigateTo({ url: `/pages/shared/order-detail/order-detail?id=${orderId}&role=${role}` })
     }
   }
 })

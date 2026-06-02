@@ -1,4 +1,3 @@
-// pages/profile/profile.js
 const app = getApp()
 
 Page({
@@ -26,8 +25,6 @@ Page({
     const store = app.globalData.store
     const user = store.getCurrentUser()
     const role = app.globalData.currentRole || store.currentRole
-    console.log('profile - user:', user, 'role:', role)
-
     const roleMap = { student: '学生', member: '队员', advisor: '顾问' }
     const roleLabel = roleMap[role] || ''
 
