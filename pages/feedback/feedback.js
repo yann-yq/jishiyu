@@ -4,9 +4,9 @@ const app = getApp()
 Component({
   data: {
     feedbackTypes: [
-      { key: 'suggestion', label: '功能建议' },
-      { key: 'bug', label: '问题报告' },
-      { key: 'other', label: '其他反馈' }
+      { key: 'suggestion', label: '功能建议', icon: '💡' },
+      { key: 'bug', label: '问题报告', icon: '🐛' },
+      { key: 'other', label: '其他反馈', icon: '💬' }
     ],
     selectedType: '',
     description: '',

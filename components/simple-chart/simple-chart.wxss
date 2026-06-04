@@ -1,9 +1,0 @@
-.chart-container {
-  width: 100%;
-  overflow: hidden;
-}
-
-.chart-canvas {
-  display: block;
-  width: 100%;
-}

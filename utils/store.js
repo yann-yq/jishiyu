@@ -10,6 +10,7 @@
 
 const config = require('./config.js')
 const util = require('./util.js')
+const crypto = require('./crypto.js')
 const notifyConfig = require('./notify-config.js')
 
 // ========== 内存缓存 ==========
@@ -337,7 +338,7 @@ const store = {
       department: extra.department || '',
       grade: extra.grade || '',
       account: extra.account || '',
-      password: extra.password || '',
+      password: extra.password ? crypto.hashPassword(extra.password) : '',
       joinDate: extra.joinDate || util.formatTime(new Date()).split(' ')[0],
       orderCount: 0,
       rating: 0,
@@ -406,14 +407,27 @@ const store = {
     if (!d) return null
 
     try {
+      // 用 account 查，密码哈希比对
       const res = await d.collection('users').where({
         role: role,
-        account: account,
-        password: password
+        account: account
       }).get()
 
       if (res.data && res.data.length > 0) {
         const user = res.data[0]
+        // 密码验证：哈希优先，向后兼容明文
+        const isValid = crypto.verifyPassword(password, user.password) || password === user.password
+        if (!user.password || !isValid) {
+          return null
+        }
+        // 如果是明文密码，自动升级为哈希
+        if (password === user.password && user.password.length < 20) {
+          try {
+            await d.collection('users').doc(user._id).update({
+              data: { password: crypto.hashPassword(password) }
+            })
+          } catch (e) { /* 静默升级 */ }
+        }
         user.id = user._id
         this.currentUser = user
         this.currentRole = role
@@ -923,11 +937,23 @@ const store = {
   // ========== 公告/FAQ ==========
 
   getFAQs() {
-    return []
+    return [
+      { id: 'f1', q: '如何提交电脑报修？', a: '在首页点击"快速报修"，选择问题类型（系统故障/硬件/网络等），填写故障描述、电脑型号和联系方式，提交后等待审核即可。队员审核通过后会尽快联系你。' },
+      { id: 'f2', q: '报修后多久有人联系？', a: '审核通过后，队员一般会在当天或次日联系你。值班时间为周一至周五 18:00-21:00，提交后请保持手机畅通。紧急情况可在描述中注明。' },
+      { id: 'f3', q: '服务队可以处理哪些问题？', a: '我们主要处理：系统故障（蓝屏/无法开机/卡顿）、网络问题、软件安装（Office/开发工具）、病毒查杀、硬件故障排查等。如需更换硬件配件，请自行购买，我们免费帮忙安装。' },
+      { id: 'f4', q: '维修需要收费吗？', a: '完全免费！及时雨志愿者服务队是西南大学计信院团委下属的志愿服务组织，所有服务均为免费提供。如需更换硬件配件（如内存条、硬盘等），请自行购买。' },
+      { id: 'f5', q: '如何加入志愿者服务队？', a: '欢迎加入！请在小程序中选择"我是队员"身份注册，需要顾问提供的邀请码。你也可以直接到南区学生活动中心一楼 108 室咨询，值班时间周一至周五 18:00-21:00。' },
+      { id: 'f6', q: '维修过程大概需要多久？', a: '简单问题（如软件安装、系统优化）通常 30 分钟到 1 小时；复杂问题（如系统重装、硬件排查）可能需要 1-2 小时。具体时间取决于故障复杂程度，队员会在接单后与你沟通预估时间。' },
+      { id: 'f7', q: '不在值班时间怎么办？', a: '你可以随时提交报修工单，队员会在值班时间或次日尽快处理。如果是紧急问题（如论文截止前电脑故障），请在工单描述中注明"紧急"，我们会优先安排。' }
+    ]
   },
 
   getAnnouncements() {
-    return []
+    return [
+      { id: 'a1', title: '🚀 「及时雨」小程序正式上线', content: '全新改版的小程序已上线，支持在线报修、工单跟踪、服务评价等功能。欢迎大家使用并提出宝贵建议！', time: '2026-05-20', pinned: true },
+      { id: 'a2', title: '📢 每月电脑义诊活动通知', content: '每月最后一个周末，我们会在各园区广场举办"电脑义诊"活动，届时可现场咨询和维修，无需预约。具体时间和地点请关注后续通知。', time: '2026-05-15', pinned: true },
+      { id: 'a3', title: '🔧 期末维修高峰提醒', content: '临近期末，报修量较大，请大家耐心等待。建议提前备份重要数据，避免临时故障影响复习和考试。', time: '2026-06-01', pinned: false }
+    ]
   },
 
   // ========== 数据统计 ==========

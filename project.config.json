@@ -2,14 +2,9 @@
   "appid": "wxd80bd644b038d013",
   "compileType": "miniprogram",
   "cloudfunctionRoot": "cloudfunctions/",
-  "libVersion": "trial",
+  "libVersion": "3.7.1",
   "packOptions": {
-    "ignore": [
-      { "type": "file", "value": "jest.config.js" },
-      { "type": "file", "value": "jest.setup.js" },
-      { "type": "file", "value": "babel.config.js" },
-      { "type": "folder", "value": "__tests__" }
-    ],
+    "ignore": [],
     "include": []
   },
   "setting": {

@@ -143,6 +143,24 @@
   font-weight: 300;
 }
 
+.ai-entry-box {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #E8F4FD, #D6EAF8);
+  border-radius: var(--radius-lg);
+  padding: 28rpx 28rpx;
+  margin-top: 16rpx;
+  gap: 20rpx;
+  border: 2rpx solid rgba(74, 144, 184, 0.12);
+}
+.ai-entry-box:active { transform: scale(0.98); }
+.ai-entry-icon {
+  width: 80rpx; height: 80rpx;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 184, 0.1);
+}
+
 /* 快速模板 */
 .template-section {
   margin-top: 36rpx;

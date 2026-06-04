@@ -29,13 +29,23 @@ App({
     try {
       const savedUser = wx.getStorageSync('user_info')
       const savedRole = wx.getStorageSync('current_role')
-      if (savedUser && savedRole) {
+      const sessionTime = wx.getStorageSync('session_time')
+
+      // 7天有效期
+      if (savedUser && savedRole && sessionTime && (Date.now() - sessionTime < 7 * 24 * 3600 * 1000)) {
         this.globalData.currentRole = savedRole
         this.globalData.userInfo = savedUser
         const store = this.globalData.store
         if (store && typeof store.setCurrentUser === 'function') {
           store.setCurrentUser(savedUser, savedRole)
         }
+      } else if (savedUser && sessionTime) {
+        // 过期清理
+        wx.removeStorageSync('user_info')
+        wx.removeStorageSync('current_role')
+        wx.removeStorageSync('current_user_id')
+        wx.removeStorageSync('session_time')
+        console.log('[Session] 登录已过期，请重新登录')
       }
     } catch (e) {
       console.error('Session restore error:', e)

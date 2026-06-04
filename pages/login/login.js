@@ -31,6 +31,10 @@ Component({
     // 学生模式：'register' | 'login'
     studentMode: 'register',
 
+    // 登录安全：5次失败锁30秒
+    loginAttempts: 0,
+    loginLockUntil: 0,
+
     // 状态
     loading: false,
     errorMsg: ''
@@ -260,6 +264,13 @@ Component({
         return
       }
 
+      // 防暴力破解锁定检查
+      if (Date.now() < this.data.loginLockUntil) {
+        const sec = Math.ceil((this.data.loginLockUntil - Date.now()) / 1000)
+        wx.showToast({ title: `请${sec}秒后再试`, icon: 'none' })
+        return
+      }
+
       this.setData({ loading: true, errorMsg: '' })
       const store = app.globalData.store
 
@@ -268,15 +279,20 @@ Component({
         if (user) {
           user.nickName = this.data.nickName
           user.avatarUrl = this.data.avatarUrl
+          this.setData({ loginAttempts: 0, loginLockUntil: 0 })
           this._finalizeLogin('advisor', user)
           return
         }
-        wx.showToast({ title: '账号或密码错误', icon: 'none' })
-        this.setData({ loading: false })
+        // 登录失败
+        const attempts = this.data.loginAttempts + 1
+        const lockUntil = attempts >= 5 ? Date.now() + 30000 : 0
+        this.setData({ loading: false, loginAttempts: attempts, loginLockUntil: lockUntil })
+        const remain = 5 - attempts
+        wx.showToast({ title: remain > 0 ? `账号或密码错误，还剩${remain}次` : '已锁定30秒', icon: 'none' })
       } catch (e) {
         console.error('登录异常:', e)
-        wx.showToast({ title: '网络异常，请稍后重试', icon: 'none' })
         this.setData({ loading: false })
+        wx.showToast({ title: '网络异常，请稍后重试', icon: 'none' })
       }
     },
 
@@ -288,6 +304,7 @@ Component({
       app.globalData.userInfo = user
       wx.setStorageSync('user_info', user)
       wx.setStorageSync('current_role', role)
+      wx.setStorageSync('session_time', Date.now())
       this.setData({ loading: false })
       this._navigateToRole(role)
     },

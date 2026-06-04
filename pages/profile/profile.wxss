@@ -175,7 +175,7 @@
 
 .about-body {
   flex: 1;
-  overflow-y: auto;
+  height: 50vh;
 }
 
 .about-content {

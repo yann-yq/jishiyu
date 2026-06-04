@@ -1,4 +1,7 @@
 {
-  "usingComponents": {"icon":"/components/icon/icon"},
+  "usingComponents": {
+    "icon": "/components/icon/icon",
+    "page-header": "/components/page-header/page-header"
+  },
   "navigationStyle": "custom"
 }

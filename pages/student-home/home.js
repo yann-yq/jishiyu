@@ -42,6 +42,7 @@ Page({
   goOrders() { wx.navigateTo({ url: '/pages/student/orders/orders' }) },
   goFAQ() { wx.navigateTo({ url: '/pages/student/faq/faq' }) },
   goProfile() { wx.navigateTo({ url: '/pages/profile/profile' }) },
+  goAIChat() { wx.navigateTo({ url: '/pages/shared/ai-chat/ai-chat' }) },
 
   switchRole() {
     app.globalData._switchingRole = true
