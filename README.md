@@ -19,7 +19,16 @@
 - **学生端**：提交报修 → 我的工单 → 常见问题
 - **队员端**：接单大厅 → 我的任务
 - **顾问端**：工单管理 → 队员管理 → 数据统计
+- **共享模块**：AI 智能助手、订单详情、服务评价
 - **个人中心**：个人资料、反馈提交
+
+### AI 智能助手
+
+基于 DeepSeek API 的在线客服助手，支持：
+
+- 常见问题智能问答
+- 维修流程引导
+- 服务评价自动收集
 
 ## 技术栈
 
@@ -28,8 +37,8 @@
 - **后端**：腾讯云 CloudBase（环境 ID：`cloud1-d9gb7hbeu91359bd9`）
 - **云函数**：Node.js
 - **数据库**：CloudBase 云数据库
-- **国际化**：i18n 多语言支持（`i18n/base.json`）
-- **测试**：Jest
+- **AI 能力**：DeepSeek API（云函数代理调用）
+- **国际化**：i18n 多语言支持
 
 ## 本地开发
 
@@ -42,51 +51,45 @@
 ### 启动步骤
 
 ```bash
-# 1. 安装依赖
-npm install
+# 1. 用微信开发者工具打开项目根目录
 
-# 2. 用微信开发者工具打开项目根目录
+# 2. 在开发者工具中开通云开发，确保环境 ID 匹配（cloud1-d9gb7hbeu91359bd9）
 
-# 3. 在开发者工具中开通云开发，确保环境 ID 匹配
-```
-
-### 运行测试
-
-```bash
-npm test
+# 3. 上传云函数 aiChat 并配置环境变量 DEEPSEEK_API_KEY
 ```
 
 ## 项目结构
 
 ```
-├── pages/               # 页面
-│   ├── splash/          # 启动页
-│   ├── login/           # 登录页
-│   ├── student-home/    # 学生首页
-│   ├── member-home/     # 队员首页
-│   ├── advisor-home/    # 顾问首页
-│   ├── profile/         # 个人中心
-│   ├── feedback/        # 反馈页
-│   ├── student/         # 学生分包（报修/工单/FAQ）
-│   ├── member/          # 队员分包（大厅/任务）
-│   ├── advisor/         # 顾问分包（管理/队员/统计）
-│   └── shared/          # 共享分包（订单详情/评价）
-├── components/          # 公共组件
-│   ├── empty-state/     # 空状态占位
-│   ├── icon/            # 通用图标组件
-│   ├── order-card/      # 工单卡片
-│   ├── page-header/     # 页面头部
-│   ├── simple-chart/    # 简易图表
-│   ├── stats-card/      # 数据统计卡片
-│   └── status-badge/    # 状态标签
-├── custom-tab-bar/      # 自定义 TabBar
-├── i18n/                # 国际化语言包
-├── cloudfunctions/      # 云函数
-├── behaviors/           # 共享行为（复用逻辑）
-├── utils/               # 工具函数
-├── images/              # 图片资源
-├── __tests__/           # 测试文件
-└── database-schemas/    # 数据库表结构文档
+├── pages/                  # 页面
+│   ├── splash/             # 启动页
+│   ├── login/              # 登录页
+│   ├── student-home/       # 学生首页
+│   ├── member-home/        # 队员首页
+│   ├── advisor-home/       # 顾问首页
+│   ├── profile/            # 个人中心
+│   ├── feedback/           # 反馈页
+│   ├── student/            # 学生分包（报修/工单/FAQ）
+│   ├── member/             # 队员分包（大厅/任务）
+│   ├── advisor/            # 顾问分包（管理/队员/统计）
+│   └── shared/             # 共享分包（AI助手/订单详情/评价）
+├── components/             # 公共组件
+│   ├── empty-state/        # 空状态占位
+│   ├── icon/               # 通用图标组件
+│   ├── order-card/         # 工单卡片
+│   ├── page-header/        # 页面头部
+│   ├── stats-card/         # 数据统计卡片
+│   └── status-badge/       # 状态标签
+├── cloudfunctions/         # 云函数
+│   └── aiChat/             # AI 智能助手
+├── custom-tab-bar/         # 自定义 TabBar
+├── i18n/                   # 国际化语言包
+├── behaviors/              # 共享行为（复用逻辑）
+├── utils/                  # 工具函数
+│   ├── crypto.js           # 加密工具
+│   ├── notify-config.js    # 通知配置
+│   └── store.js            # 全局状态管理
+└── images/                 # 图片资源
 ```
 
 ## 配置文件
@@ -97,7 +100,6 @@ npm test
 | `app.miniapp.json` | 小程序适配器配置 |
 | `project.config.json` | 项目编译配置 |
 | `project.miniapp.json` | 小程序项目补充配置 |
-| `cloudbaserc.json` | CloudBase 云开发配置 |
 
 ## 贡献指南
 
