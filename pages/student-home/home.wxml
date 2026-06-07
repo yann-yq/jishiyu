@@ -59,14 +59,7 @@
           <icon name="chevron-right" size="28" color="#BDC3C7" />
         </view>
 
-        <view class="ai-entry-box" bind:tap="goAIChat">
-          <image class="ai-entry-icon" src="/images/linlin.png" mode="aspectFill"></image>
-          <view class="quick-text">
-            <view class="quick-title">霖霖</view>
-            <view class="quick-desc">电脑问题随时问，秒级解答</view>
-          </view>
-          <icon name="chevron-right" size="28" color="#BDC3C7" />
-        </view>
+
 
         <view class="template-section">
           <view class="template-title">常见问题快速报修</view>

@@ -44,9 +44,9 @@ const hideLoading = () => {
 const validatePhone = (phone) => {
   if (!phone) return false
   const cleaned = phone.replace(/\s+/g, '')
-  // 11位手机号 或 带区号座机
+  // 11位手机号 或 带区号座机（区号以0开头）
   return /^1[3-9]\d{9}$/.test(cleaned) ||
-         /^\d{3,4}-?\d{7,8}$/.test(cleaned)
+         /^0\d{2,3}-?\d{7,8}$/.test(cleaned)
 }
 
 /**

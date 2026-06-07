@@ -89,7 +89,6 @@ const store = {
       if (!openid) return
 
       const templateId = mapping.templateId
-      const now = util.formatTime(new Date())
 
       await wx.cloud.callFunction({
         name: 'sendSubscribeMessage',
@@ -98,9 +97,10 @@ const store = {
           templateId,
           page: `pages/shared/order-detail/order-detail?id=${order.id}`,
           data: {
-            thing1: { value: order.id },
-            phrase2: { value: order.status },
-            time3: { value: now },
+            character_string6: { value: order.id },           // 订单编号
+            phrase2: { value: this._getStatusText(order.status) },  // 订单状态
+            thing1: { value: this._getProblemTypeText(order.problemType) },  // 订单内容
+            thing5: { value: order.processNote || '暂无备注' },  // 备注
           },
         },
       })
@@ -272,7 +272,15 @@ const store = {
     const d = _getDb()
     if (!d) return
     try {
-      await d.collection('users').add({ data: userData })
+      // 先检查是否已存在
+      const exist = await d.collection('users').where({
+        _openid: userData._openid || ''
+      }).get()
+      if (exist.data && exist.data.length > 0) {
+        await d.collection('users').doc(exist.data[0]._id).update({ data: userData })
+      } else {
+        await d.collection('users').add({ data: userData })
+      }
     } catch (e) {
       console.error('CloudBase 用户同步失败:', e)
     }
@@ -387,8 +395,11 @@ const store = {
 
       // 新用户 → 创建
       const res = await db.collection('users').add({ data: userData })
+      // 回查获取 CloudBase 自动添加的 _openid
+      const created = await db.collection('users').doc(res._id).get()
+      const _openid = (created.data && created.data._openid) || ''
       wx.showToast({ title: '云端注册成功', icon: 'success', duration: 1500 })
-      const newUser = { ...userData, id: res._id }
+      const newUser = { ...userData, id: res._id, _openid }
       this._addUserToLocalCache(newUser, role)
       return newUser
     } catch (e) {
@@ -717,7 +728,7 @@ const store = {
     const newOrder = {
       id: id,
       studentName: this.currentUser.name,
-      studentId: this.currentUser.id || this.currentUser._openid,
+      studentId: this.currentUser._openid || this.currentUser.id,
       studentPhone: this.currentUser.phone,
       problemType: orderData.problemType,
       description: orderData.description,
@@ -1072,6 +1083,19 @@ const store = {
   _getMemberPhone(id) {
     try { const m = members.find(x => x.id === id); return m ? m.phone : '' }
     catch (e) { return '' }
+  },
+
+  /** 状态码转中文 */
+  _getStatusText(status) {
+    const map = config.statusMap
+    return (map[status] && map[status].label) || status
+  },
+
+  /** 问题类型 key 转中文 */
+  _getProblemTypeText(problemType) {
+    const types = config.problemTypes
+    const found = types.find(t => t.key === problemType)
+    return found ? found.label : '未知'
   },
 
   getProblemTypes() {

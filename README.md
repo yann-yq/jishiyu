@@ -19,16 +19,8 @@
 - **学生端**：提交报修 → 我的工单 → 常见问题
 - **队员端**：接单大厅 → 我的任务
 - **顾问端**：工单管理 → 队员管理 → 数据统计
-- **共享模块**：AI 智能助手、订单详情、服务评价
+- **共享模块**：订单详情、服务评价
 - **个人中心**：个人资料、反馈提交
-
-### AI 智能助手
-
-基于 DeepSeek API 的在线客服助手，支持：
-
-- 常见问题智能问答
-- 维修流程引导
-- 服务评价自动收集
 
 ## 技术栈
 
@@ -37,8 +29,18 @@
 - **后端**：腾讯云 CloudBase（环境 ID：`cloud1-d9gb7hbeu91359bd9`）
 - **云函数**：Node.js
 - **数据库**：CloudBase 云数据库
-- **AI 能力**：DeepSeek API（云函数代理调用）
 - **国际化**：i18n 多语言支持
+
+## CloudBase 部署信息
+
+| 资源 | 名称 | 状态 |
+|------|------|------|
+| 环境 ID | `cloud1-d9gb7hbeu91359bd9` | 运行中 |
+| 区域 | `ap-shanghai` | - |
+| 云函数 | `sendSubscribeMessage` | 已部署 |
+| 数据库 | NoSQL 文档数据库 | 运行中 |
+| 云存储 | CDN 存储桶 | 运行中 |
+| 静态托管 | `cloud1-d9gb7hbeu91359bd9-1438511096.tcloudbaseapp.com` | 在线 |
 
 ## 本地开发
 
@@ -55,7 +57,7 @@
 
 # 2. 在开发者工具中开通云开发，确保环境 ID 匹配（cloud1-d9gb7hbeu91359bd9）
 
-# 3. 上传云函数 aiChat 并配置环境变量 DEEPSEEK_API_KEY
+# 3. 上传并部署云函数 sendSubscribeMessage
 ```
 
 ## 项目结构
@@ -72,7 +74,7 @@
 │   ├── student/            # 学生分包（报修/工单/FAQ）
 │   ├── member/             # 队员分包（大厅/任务）
 │   ├── advisor/            # 顾问分包（管理/队员/统计）
-│   └── shared/             # 共享分包（AI助手/订单详情/评价）
+│   └── shared/             # 共享分包（订单详情/评价）
 ├── components/             # 公共组件
 │   ├── empty-state/        # 空状态占位
 │   ├── icon/               # 通用图标组件
@@ -80,8 +82,8 @@
 │   ├── page-header/        # 页面头部
 │   ├── stats-card/         # 数据统计卡片
 │   └── status-badge/       # 状态标签
-├── cloudfunctions/         # 云函数
-│   └── aiChat/             # AI 智能助手
+├── cloudfunctions/                  # 云函数
+│   └── sendSubscribeMessage/        # 订阅消息发送
 ├── custom-tab-bar/         # 自定义 TabBar
 ├── i18n/                   # 国际化语言包
 ├── behaviors/              # 共享行为（复用逻辑）

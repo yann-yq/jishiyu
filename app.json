@@ -36,8 +36,7 @@
       "root": "pages/shared",
       "pages": [
         "order-detail/order-detail",
-        "review/review",
-        "ai-chat/ai-chat"
+        "review/review"
       ]
     }
   ],

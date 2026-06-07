@@ -1,7 +1,0 @@
-{
-  "usingComponents": {
-    "icon": "/components/icon/icon"
-  },
-  "navigationStyle": "custom",
-  "disableScroll": true
-}

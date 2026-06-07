@@ -34,6 +34,7 @@ Component({
     loadOrders() {
       const store = app.globalData.store
       const user = store.getCurrentUser()
+      if (!user) return
       let orders = store.getOrdersByStudent(user.id)
 
       if (this.data.activeTab !== 'all') {
