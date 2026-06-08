@@ -136,15 +136,17 @@ Component({
 
       this.setData({ submitting: true })
 
-      // 请求订阅消息授权（用户拒绝也不影响提交流程）
-      try {
-        const tmplIds = require('../../../utils/notify-config').SUBSCRIBE_TEMPLATES
-        wx.requestSubscribeMessage({
-          tmplIds: [tmplIds.orderUpdate],
-          success(res) { /* res[tmplId] = 'accept' | 'reject' | 'ban' */ },
-          fail(err) { console.warn('[subscribe] request failed:', err) }
-        })
-      } catch (e) { /* notify-config 不存在时静默跳过 */ }
+      // 订阅消息授权请求（已禁用）
+      // 个人开发者限制：只能使用一次性订阅消息
+      // 如需启用，请先在微信公众平台申请订阅消息模板
+      // try {
+      //   const tmplIds = require('../../../utils/notify-config').SUBSCRIBE_TEMPLATES
+      //   wx.requestSubscribeMessage({
+      //     tmplIds: [tmplIds.orderUpdate],
+      //     success(res) { /* res[tmplId] = 'accept' | 'reject' | 'ban' */ },
+      //     fail(err) { console.warn('[subscribe] request failed:', err) }
+      //   })
+      // } catch (e) { /* notify-config 不存在时静默跳过 */ }
 
       // 上传图片到 CloudBase Storage
       let imageFileIDs = this.data.images

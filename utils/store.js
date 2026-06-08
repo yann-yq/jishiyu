@@ -73,47 +73,55 @@ const store = {
   off: emitter.off,
   emit: emitter.emit,
 
-  /**
-   * 发送订阅消息通知（异步，不影响主流程）
-   */
-  async _sendNotification(eventName, data) {
-    try {
-      const mapping = notifyConfig.EVENT_TEMPLATE_MAP[eventName]
-      if (!mapping) return
+  // ===== 订阅消息通知（已禁用）=====
+  // 个人开发者限制：只能使用一次性订阅消息，需要用户每次授权
+  // 如需启用，请先在微信公众平台申请订阅消息模板
+  
+  // /**
+  //  * 发送订阅消息通知（异步，不影响主流程）
+  //  */
+  // async _sendNotification(eventName, data) {
+  //   try {
+  //     const mapping = notifyConfig.EVENT_TEMPLATE_MAP[eventName]
+  //     if (!mapping) return
+  //
+  //     const order = (data && data.order) || data
+  //     if (!order || !order.id) return
+  //
+  //     // 解析目标用户 openid — 当前以 studentId 为 openid（生产环境应查 users 表）
+  //     const openid = order.studentId || null
+  //     if (!openid) return
+  //
+  //     const templateId = mapping.templateId
+  //
+  //     await wx.cloud.callFunction({
+  //       name: 'sendSubscribeMessage',
+  //       data: {
+  //         openid,
+  //         templateId,
+  //         page: `pages/shared/order-detail/order-detail?id=${order.id}`,
+  //         data: {
+  //           character_string6: { value: order.id },           // 订单编号
+  //           phrase2: { value: this._getStatusText(order.status) },  // 订单状态
+  //           thing1: { value: this._getProblemTypeText(order.problemType) },  // 订单内容
+  //           thing5: { value: order.processNote || '暂无备注' },  // 备注
+  //         },
+  //       },
+  //     })
+  //   } catch (e) {
+  //     // 通知失败不影响业务流程
+  //     console.warn('[store] _sendNotification error:', e.message || e)
+  //   }
+  // },
+  //
+  // _registerNotificationListeners() {
+  //   this.on('orders:created', (d) => this._sendNotification('orders:created', d))
+  //   this.on('orders:changed', (d) => this._sendNotification('orders:changed', d))
+  // },
 
-      const order = (data && data.order) || data
-      if (!order || !order.id) return
-
-      // 解析目标用户 openid — 当前以 studentId 为 openid（生产环境应查 users 表）
-      const openid = order.studentId || null
-      if (!openid) return
-
-      const templateId = mapping.templateId
-
-      await wx.cloud.callFunction({
-        name: 'sendSubscribeMessage',
-        data: {
-          openid,
-          templateId,
-          page: `pages/shared/order-detail/order-detail?id=${order.id}`,
-          data: {
-            character_string6: { value: order.id },           // 订单编号
-            phrase2: { value: this._getStatusText(order.status) },  // 订单状态
-            thing1: { value: this._getProblemTypeText(order.problemType) },  // 订单内容
-            thing5: { value: order.processNote || '暂无备注' },  // 备注
-          },
-        },
-      })
-    } catch (e) {
-      // 通知失败不影响业务流程
-      console.warn('[store] _sendNotification error:', e.message || e)
-    }
-  },
-
-  _registerNotificationListeners() {
-    this.on('orders:created', (d) => this._sendNotification('orders:created', d))
-    this.on('orders:changed', (d) => this._sendNotification('orders:changed', d))
-  },
+  // ===== 临时替代：空函数 =====
+  _sendNotification() { return Promise.resolve() },
+  _registerNotificationListeners() { /* 订阅消息已禁用 */ },
 
   /**
    * 初始化数据 — 优先从本地存储恢复，异步从 CloudBase 合并
